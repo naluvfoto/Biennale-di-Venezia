@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第 61 屆威尼斯雙年展 2026｜完整導覽</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<title>第 61 屆威尼斯雙年展 2026｜In Minor Keys</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Sans+JP:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   :root {
     --red: #D42B2B;
@@ -15,1681 +14,1284 @@
     --bg: #FFFFFF;
     --bg2: #F7F5F0;
     --border: #D8D8D8;
-    --border-strong: #111111;
     --text: #1A1A1A;
     --muted: #888888;
-    --card-bg: #FFFFFF;
-    /* Legacy aliases kept for JS-rendered content */
     --gold: #D42B2B;
     --accent: #D42B2B;
     --blue: #1A1A1A;
     --green: #1A1A1A;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
   body {
+    font-family: 'Noto Sans JP', sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
     line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
   }
 
-  /* ── HERO ── */
-  .hero {
-    background: var(--black);
-    padding: 0;
-    border-bottom: 3px solid var(--black);
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-inner {
-    max-width: 1100px; margin: 0 auto;
-    padding: 60px 32px 48px;
-    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px;
-  }
-  @media(max-width:700px){ .hero-inner { grid-template-columns:1fr; padding:40px 20px 32px; } }
-  .hero-eyebrow {
-    font-size: 10px; letter-spacing: 5px; color: #888;
-    text-transform: uppercase; margin-bottom: 20px;
-    font-family: 'Noto Sans JP', sans-serif;
-  }
-  .hero h1 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(36px, 7vw, 80px);
-    color: #FFFFFF; font-weight: 900; line-height: 1.0;
-    letter-spacing: -1px; margin-bottom: 0;
-  }
-  .hero h1 em { font-style: italic; color: var(--red); }
-  .hero h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(16px, 2.5vw, 26px);
-    color: #999; font-weight: 400; font-style: italic;
-    margin-top: 14px; margin-bottom: 0; letter-spacing: 0;
-  }
-  .hero-side { text-align: right; }
-  @media(max-width:700px){ .hero-side { text-align: left; } }
-  .hero-issue {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(64px, 12vw, 130px);
-    color: rgba(255,255,255,0.07); font-weight: 900; line-height: 1;
-    letter-spacing: -4px; display: block;
-  }
-  .hero-meta {
-    display: flex; flex-wrap: wrap; gap: 0;
-    border-top: 1px solid #2a2a2a; margin-top: 28px; padding-top: 20px;
-  }
-  .hero-meta-item {
-    padding: 0 24px 0 0; margin-right: 24px;
-    border-right: 1px solid #2a2a2a;
-    font-size: 11px; color: #888; font-family: 'Noto Sans JP', sans-serif;
-    letter-spacing: 0.5px;
-  }
-  .hero-meta-item:last-child { border-right: none; }
-  .hero-meta-item strong { color: #fff; display: block; font-size: 13px; margin-bottom: 2px; }
-
-  /* ── NAV ── */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
-    border-bottom: 2px solid var(--black);
-    padding: 0 24px;
-    display: flex; overflow-x: auto; gap: 0;
-    align-items: stretch;
+  /* ─── NAV ─── */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 52px;
   }
   .nav-brand {
     font-family: 'Playfair Display', serif;
-    font-size: 16px; font-weight: 900; color: var(--black);
-    letter-spacing: -0.5px; padding: 14px 24px 14px 0;
-    margin-right: 16px; border-right: 1px solid var(--border);
-    white-space: nowrap; display: flex; align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
   }
-  .nav-brand span { color: var(--red); }
-  nav a {
-    display: inline-flex; align-items: center;
-    padding: 0 14px;
-    color: var(--muted); text-decoration: none;
-    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-    white-space: nowrap; border-bottom: 3px solid transparent;
-    transition: all 0.15s; font-weight: 500;
-    font-family: 'Noto Sans JP', sans-serif;
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
   }
-  nav a:hover { color: var(--black); border-bottom-color: var(--black); }
-  nav a.active { color: var(--red); border-bottom-color: var(--red); }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
 
-  /* ── LAYOUT ── */
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-  .section-header {
-    display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: baseline;
-    margin-bottom: 40px; padding-bottom: 16px; border-bottom: 2px solid var(--black);
+  /* ─── HERO ─── */
+  .hero {
+    padding: 80px 60px 60px;
+    border-bottom: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
   }
-  .section-num {
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+  .hero-title {
     font-family: 'Playfair Display', serif;
-    font-size: 11px; color: var(--muted); letter-spacing: 2px;
-    text-transform: uppercase; white-space: nowrap;
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--black);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .hero-title-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 32px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    border-left: 2px solid var(--red);
+    padding-left: 14px;
+  }
+  .hero-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .hero-meta-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--black);
+  }
+
+  /* ─── SECTION LAYOUT ─── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 14px;
+  }
+  .section-number {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    font-weight: 500;
+    text-transform: uppercase;
   }
   .section-title {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(20px, 3vw, 32px); font-weight: 700; color: var(--black);
-    letter-spacing: -0.5px;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--black);
+    letter-spacing: -0.01em;
   }
-  .section-sub {
-    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 32px;
-    font-family: 'Noto Sans JP', sans-serif;
-  }
-  h2.big {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(22px, 3vw, 36px); font-weight: 700; color: var(--black); margin-bottom: 16px;
-  }
-
-  /* ── CARDS ── */
-  .card {
-    background: var(--bg); border: 1px solid var(--border); padding: 24px;
-    border-radius: 0;
-  }
-  .card:hover { border-color: var(--black); }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--border); }
-  .grid-2 .card { background: var(--bg); }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-
-  /* ── STATS BAR ── */
-  .stats {
-    display: flex; flex-wrap: wrap; gap: 0;
-    border: 2px solid var(--black); margin-bottom: 48px;
-    overflow: hidden;
-  }
-  .stat {
-    flex: 1; min-width: 100px; padding: 24px 20px;
-    text-align: center; border-right: 1px solid var(--border);
-  }
-  .stat:last-child { border-right: none; }
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 40px; color: var(--black); font-weight: 900;
-    display: block; line-height: 1; letter-spacing: -1px;
-  }
-  .stat-label {
-    font-size: 9px; color: var(--muted); text-transform: uppercase;
-    letter-spacing: 2px; margin-top: 4px; display: block;
-    font-family: 'Noto Sans JP', sans-serif;
+  .section-title-jp {
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: auto;
+    letter-spacing: 0.05em;
   }
 
-  /* ── CURATOR ── */
+  /* ─── CURATOR SECTION ─── */
   .curator-box {
-    display: grid; grid-template-columns: 200px 1fr; gap: 0;
-    border: 2px solid var(--black); overflow: hidden;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    margin-bottom: 36px;
   }
-  @media(max-width:600px){ .curator-box { grid-template-columns: 1fr; } }
   .curator-avatar {
-    background: var(--black);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 64px; min-height: 200px;
+    width: 70px;
+    height: 70px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
   }
-  .curator-info { padding: 28px 32px; }
+  .curator-info {
+    padding: 20px 28px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    flex: 1;
+  }
   .curator-name {
     font-family: 'Playfair Display', serif;
-    font-size: 26px; color: var(--black); margin-bottom: 4px; font-weight: 700;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 2px;
   }
   .curator-title {
-    font-size: 10px; color: var(--red); letter-spacing: 3px;
-    text-transform: uppercase; margin-bottom: 16px;
-    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
   }
-  .tag {
-    display: inline-block; font-size: 10px; padding: 3px 10px;
-    margin: 3px; border: 1px solid var(--border); color: var(--muted);
-    font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0.5px;
-  }
-
-  /* ── THEME BOX ── */
-  .theme-box {
-    border: 2px solid var(--black); padding: 40px 48px;
-    position: relative; background: var(--bg2); overflow: hidden;
-  }
-  .theme-box::before {
-    content: '"';
-    position: absolute; top: -40px; left: 16px;
-    font-size: 280px; color: rgba(0,0,0,0.04);
-    font-family: 'Playfair Display', Georgia; line-height: 1;
+  .curator-team {
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+    padding-top: 12px;
   }
   .theme-quote {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px; font-style: italic; color: var(--black);
-    line-height: 1.75; margin-bottom: 20px;
-    border-left: 4px solid var(--red); padding-left: 24px;
-    position: relative; z-index: 1;
+    font-family: 'EB Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--text);
+    border-left: 3px solid var(--red);
+    padding: 16px 24px;
+    margin: 28px 0;
+    line-height: 1.6;
   }
-  .theme-attribution {
-    font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase;
-    font-family: 'Noto Sans JP', sans-serif;
+  .theme-body {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 720px;
   }
 
-  /* ── TABS ── */
-  .tabs { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
-  .tab-btn {
-    padding: 10px 20px; font-size: 10px; letter-spacing: 2px;
-    border: none; background: transparent; color: var(--muted);
-    cursor: pointer; transition: all 0.15s; text-transform: uppercase;
-    font-family: 'Noto Sans JP', sans-serif; border-bottom: 3px solid transparent;
-    margin-bottom: -1px;
-  }
-  .tab-btn:hover { color: var(--black); }
-  .tab-btn.active { color: var(--black); border-bottom-color: var(--black); font-weight: 700; }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-
-  /* ── PAVILION TABLE ── */
-  .pavilion-grid { display: grid; gap: 0; border: 1px solid var(--border); }
-  .pavilion-wrapper { border-bottom: 1px solid var(--border); }
-  .pavilion-wrapper:last-child { border-bottom: none; }
-  .pavilion-row {
-    background: var(--bg); padding: 14px 20px; cursor: pointer;
-    transition: background 0.15s;
-    display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: 16px;
-  }
-  .pavilion-row:hover { background: var(--bg2); }
-  @media(max-width:600px){ .pavilion-row { grid-template-columns: 1fr; gap: 4px; } }
-  .pavilion-country { font-size: 12px; font-weight: 700; color: var(--black); font-family: 'Noto Sans JP', sans-serif; }
-  .pavilion-title { font-size: 13px; font-style: italic; color: var(--muted); font-family: 'Playfair Display', serif; }
-  .pavilion-artist { font-size: 11px; color: var(--black); text-align: right; white-space: nowrap; letter-spacing: 0.5px; }
-  .pavilion-detail {
-    display: none; padding: 16px 20px 20px 200px;
-    background: var(--bg2); border-top: 1px solid var(--border);
-    font-size: 13px; line-height: 1.85; color: #444;
-    font-family: 'Noto Sans JP', sans-serif;
-  }
-  @media(max-width:600px){ .pavilion-detail { padding: 16px 20px; } }
-  .pavilion-detail.open { display: block; }
-  .pavilion-row.expanded { background: var(--bg2); }
-  .pavilion-row.expanded .pavilion-country { color: var(--red); }
-
-  /* ── SEARCH ── */
-  .search-box {
-    width: 100%; padding: 12px 20px;
-    border: 2px solid var(--black); background: var(--bg);
-    color: var(--text); font-size: 14px; outline: none;
-    margin-bottom: 24px; border-radius: 0;
-    font-family: 'Noto Sans JP', sans-serif;
-  }
-  .search-box:focus { border-color: var(--red); }
-  .search-box::placeholder { color: var(--muted); }
-
-  /* ── COLLATERAL ── */
-  .collateral-card {
-    background: var(--bg); border: 1px solid var(--border);
-    padding: 20px; transition: all 0.15s; cursor: pointer; border-radius: 0;
-  }
-  .collateral-card:hover { border-color: var(--black); background: var(--bg2); }
-  .rank-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 26px; height: 26px; font-size: 10px; font-weight: 700;
-    margin-bottom: 10px; font-family: 'Playfair Display', serif;
-    border: 1.5px solid var(--black); color: var(--black);
-  }
-  .rank-t1 { background: var(--black); color: #fff; border-color: var(--black); }
-  .rank-t2 { background: var(--bg2); color: var(--black); }
-  .rank-other { background: transparent; color: var(--muted); border-color: var(--border); }
-  .collateral-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 14px; color: var(--black); margin-bottom: 5px; font-weight: 700;
-  }
-  .collateral-artist { font-size: 11px; color: var(--red); margin-bottom: 7px; letter-spacing: 0.5px; font-family:'Noto Sans JP',sans-serif; }
-  .collateral-venue { font-size: 10px; color: var(--muted); letter-spacing: 0.5px; font-family:'Noto Sans JP',sans-serif; }
-  .collateral-desc {
-    font-size: 12px; color: #555; margin-top: 10px; line-height: 1.8;
-    display: none; font-family: 'Noto Sans JP', sans-serif;
-    border-top: 1px solid var(--border); padding-top: 10px;
-  }
-  .collateral-card.open .collateral-desc { display: block; }
-  .collateral-org { font-size: 10px; color: var(--muted); margin-bottom: 3px; letter-spacing: 1px; text-transform:uppercase; font-family:'Noto Sans JP',sans-serif; }
-
-  /* ── PRACTICAL ── */
-  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border: 2px solid var(--black); }
-  .info-card {
-    background: var(--bg); border-right: 1px solid var(--border);
-    padding: 24px; border-radius: 0;
-  }
-  .info-card:last-child { border-right: none; }
-  @media(max-width:600px){ .info-card { border-right: none; border-bottom: 1px solid var(--border); } }
-  .info-card h4 {
-    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
-    color: var(--red); margin-bottom: 14px;
-    font-family: 'Noto Sans JP', sans-serif;
-    border-bottom: 1px solid var(--border); padding-bottom: 10px;
-  }
-  .info-card p, .info-card li { font-size: 13px; color: var(--text); margin-bottom: 6px; font-family: 'Noto Sans JP', sans-serif; }
-  .info-card ul { padding-left: 16px; }
-  .price-big {
-    font-family: 'Playfair Display', serif;
-    font-size: 44px; color: var(--black); font-weight: 900; line-height: 1; letter-spacing: -1px;
-  }
-  .price-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-family:'Noto Sans JP',sans-serif; }
-
-  /* ── MAP ── */
-  #map { height: 540px; border: 2px solid var(--black); }
-  .leaflet-popup-content-wrapper {
-    background: #fff; border: 2px solid var(--black);
-    border-radius: 0; box-shadow: 4px 4px 0 var(--black);
-  }
-  .leaflet-popup-content {
-    color: var(--text); font-family: 'Noto Sans JP', sans-serif;
-    margin: 14px 16px; min-width: 220px;
-  }
-  .leaflet-popup-tip { background: #fff; }
-  .leaflet-popup-close-button { color: var(--muted) !important; }
-  .popup-area { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; color: var(--muted); }
-  .popup-country { font-size: 15px; color: var(--black); margin-bottom: 3px; font-family: 'Playfair Display', serif; font-weight: 700; }
-  .popup-title { font-size: 12px; font-style: italic; color: var(--muted); margin-bottom: 10px; font-family: 'Playfair Display', serif; }
-  .popup-artist { font-size: 11px; color: var(--red); margin-bottom: 10px; font-family: 'Noto Sans JP', sans-serif; }
-  .popup-gmap {
-    display: inline-block; background: var(--black); color: #fff;
-    font-size: 10px; padding: 6px 14px; text-decoration: none;
-    letter-spacing: 1px; text-transform: uppercase; font-family: 'Noto Sans JP', sans-serif;
-    transition: background 0.15s;
-  }
-  .popup-gmap:hover { background: var(--red); }
-  .map-legend-box { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .map-leg {
-    display: flex; align-items: center; gap: 7px; font-size: 10px; color: var(--muted);
-    cursor: pointer; padding: 5px 12px;
-    border: 1px solid var(--border); transition: all 0.15s;
-    font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0.5px;
-  }
-  .map-leg:hover { border-color: var(--black); color: var(--black); }
-  .map-leg.active { border-color: var(--black); background: var(--black); color: #fff; }
-  .map-leg.active .map-leg-dot { border-color: #fff !important; }
-  .map-leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-
-  /* ── GALLERIES ── */
-  .gallery-card {
-    background: var(--bg); border: 1px solid var(--border);
-    overflow: hidden; transition: border-color 0.15s; border-radius: 0;
-    padding: 0;
-  }
-  .gallery-card:hover { border-color: var(--black); }
-  .gallery-header {
-    display: flex; align-items: center; gap: 16px;
-    padding: 16px 20px; border-bottom: 1px solid var(--border);
+  /* ─── VENUE ROWS ─── */
+  .venue-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    padding: 24px;
     background: var(--bg2);
+    border: 1px solid var(--border);
+  }
+  .venue-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    width: 50px;
+    text-align: center;
+    margin-top: 4px;
+  }
+  .venue-info { flex: 1; }
+  .venue-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+  .venue-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: #fff;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  .venue-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── PAVILION GRID ─── */
+  .pavilion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .pavilion-card {
+    background: var(--bg);
+    padding: 24px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .pavilion-card:hover { background: var(--bg2); }
+  .pavilion-flag {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .pavilion-country {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .pavilion-artist {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+  .pavilion-show {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .pavilion-desc {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .pavilion-curator {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+
+  /* ─── GALLERY SECTION ─── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .gallery-card {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .gallery-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .gallery-header {
+    background: var(--bg2);
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--border);
   }
   .gallery-logo {
-    width: 44px; height: 44px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 9px; font-weight: bold; letter-spacing: 0.5px;
-    text-align: center; line-height: 1.2; border: 1.5px solid var(--border);
-    font-family: 'Noto Sans JP', sans-serif;
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: #fff;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+    font-weight: 500;
   }
-  .gallery-name { font-size: 14px; font-weight: 700; color: var(--black); font-family: 'Noto Sans JP', sans-serif; }
-  .gallery-tier { font-size: 9px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; font-family:'Noto Sans JP',sans-serif; }
-  .gallery-body { padding: 18px 20px; }
   .gallery-artist {
     font-family: 'Playfair Display', serif;
-    font-size: 19px; color: var(--black); margin-bottom: 3px; font-weight: 700;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.2;
+    margin-bottom: 4px;
   }
-  .gallery-show { font-size: 12px; font-style: italic; color: var(--muted); margin-bottom: 10px; font-family:'Playfair Display',serif; }
-  .gallery-venue-tag {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 10px; color: var(--text); background: var(--bg2);
-    padding: 4px 10px; border: 1px solid var(--border); margin-bottom: 10px;
-    font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0.5px;
-  }
-  .gallery-desc { font-size: 12px; color: #555; line-height: 1.8; margin-bottom: 12px; font-family:'Noto Sans JP',sans-serif; }
-  .gallery-gmap {
-    display: inline-block; font-size: 10px; padding: 6px 14px;
-    background: var(--black); color: #fff; text-decoration: none;
-    transition: background 0.15s; letter-spacing: 1px; text-transform: uppercase;
-    font-family: 'Noto Sans JP', sans-serif;
-  }
-  .gallery-gmap:hover { background: var(--red); }
-  .gallery-badge {
-    display: inline-block; font-size: 9px; padding: 2px 8px;
-    margin-left: 6px; vertical-align: middle; letter-spacing: 1px;
-    font-family: 'Noto Sans JP', sans-serif;
-  }
-  .badge-national { background: #f0f7ed; color: #3a7a2a; border: 1px solid #c0dcb8; }
-  .badge-parallel { background: #f0eefc; color: #5045aa; border: 1px solid #c8c3f0; }
-  .badge-main { background: #fdf6e0; color: #8a6300; border: 1px solid #e8d688; }
-  .badge-farewell { background: #fef3e0; color: #a04400; border: 1px solid #f0c888; }
-  .gallery-connections { font-size: 11px; color: var(--muted); margin-top: 8px; font-family:'Noto Sans JP',sans-serif; }
-
-  /* ── VENUE HIGHLIGHT ROWS ── */
-  .venue-row {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    padding: 14px 0; border-bottom: 1px solid var(--border);
-  }
-  .venue-row:last-child { border-bottom: none; }
-  .venue-row-left { flex: 1; }
-  .venue-country { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3px; font-family:'Noto Sans JP',sans-serif; }
-  .venue-title {
+  .gallery-show {
     font-family: 'Playfair Display', serif;
-    font-size: 15px; color: var(--black); font-style: italic;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
   }
-  .venue-artist { font-size: 11px; color: var(--muted); margin-top: 2px; font-family:'Noto Sans JP',sans-serif; }
-  .venue-note { font-size: 11px; color: #777; margin-top: 4px; line-height: 1.5; font-family:'Noto Sans JP',sans-serif; }
+  .gallery-body { padding: 18px 22px; }
+  .gallery-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .gallery-row-icon {
+    font-size: 14px;
+    flex-shrink: 0;
+    width: 18px;
+    margin-top: 1px;
+    color: var(--muted);
+  }
+  .gallery-row a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .gallery-row a:hover {
+    color: var(--red);
+    border-color: var(--red);
+  }
+  .gallery-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .new-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: #fff;
+    padding: 2px 7px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
 
-  /* ── FOOTER ── */
-  footer {
-    padding: 48px 24px; text-align: center;
-    font-size: 11px; color: var(--muted);
-    border-top: 2px solid var(--black);
-    font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0.5px;
+  /* ─── COLLATERAL EVENTS ─── */
+  .collateral-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
   }
-  footer a { color: var(--black); text-decoration: none; border-bottom: 1px solid var(--border); }
-  footer a:hover { color: var(--red); border-bottom-color: var(--red); }
-  .footer-brand {
+  .collateral-item {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .collateral-item:last-child { border-bottom: none; }
+  .collateral-item:hover { background: var(--bg2); }
+  .collateral-rank {
+    width: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-family: 'Playfair Display', serif;
-    font-size: 28px; font-weight: 900; color: var(--black); letter-spacing: -1px;
-    display: block; margin-bottom: 16px;
+    font-size: 22px;
+    color: var(--border);
+    border-right: 1px solid var(--border);
+    font-weight: 700;
   }
-  .footer-brand span { color: var(--red); }
+  .collateral-body {
+    flex: 1;
+    padding: 20px 24px;
+  }
+  .collateral-org {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .collateral-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 2px;
+  }
+  .collateral-artist {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .collateral-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .collateral-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text);
+  }
 
-  .hidden { display: none !important; }
-  .badge { display:inline-block;font-size:9px;padding:2px 8px;margin-left:6px;vertical-align:middle;border:1px solid var(--border);font-family:'Noto Sans JP',sans-serif; }
-  .new-badge { background:#f0f7ed;color:#3a7a2a;border-color:#c0dcb8; }
+  /* ─── MAP ─── */
+  .map-container {
+    height: 520px;
+    border: 1px solid var(--border);
+    margin-top: 0;
+  }
+  #map { height: 100%; width: 100%; }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 32px 40px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+  }
+  .site-footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .hero { padding: 48px 24px 36px; }
+    .section { padding: 40px 24px; }
+    .curator-box { flex-direction: column; }
+    .venue-row { flex-direction: column; }
+    .top-nav { padding: 0 20px; }
+    .nav-links { display: none; }
+  }
 </style>
-
 </head>
 <body>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow">La Biennale di Venezia &nbsp;·&nbsp; Biennale Arte 2026</div>
-      <h1>威尼斯<br><em>雙年展</em></h1>
-      <h2>"In Minor Keys" — 以小調</h2>
-      <div class="hero-meta">
-        <div class="hero-meta-item"><strong>2026.05.09 – 11.22</strong>展期</div>
-        <div class="hero-meta-item"><strong>Koyo Kouoh</strong>策展人</div>
-        <div class="hero-meta-item"><strong>100</strong>個國家館</div>
-        <div class="hero-meta-item"><strong>30</strong>個平行展</div>
-        <div class="hero-meta-item"><strong>€30</strong>全票</div>
-      </div>
-    </div>
-    <div class="hero-side">
-      <span class="hero-issue">61</span>
-    </div>
-  </div>
-</div>
-
 <!-- NAV -->
-<nav>
-  <div class="nav-brand">VENEZIA<span>.</span>2026</div>
-  <a href="#overview" class="active">概覽</a>
-  <a href="#curator">策展</a>
-  <a href="#venues">展區</a>
-  <a href="#pavilions">國家館</a>
-  <a href="#collateral">平行展</a>
-  <a href="#galleries">畫廊</a>
-  <a href="#mapview">地圖</a>
-  <a href="#practical">資訊</a>
+<nav class="top-nav">
+  <div class="nav-brand">Biennale Arte 2026</div>
+  <ul class="nav-links">
+    <li><a href="#theme">策展主題</a></li>
+    <li><a href="#venues">展場</a></li>
+    <li><a href="#pavilions">國家館</a></li>
+    <li><a href="#galleries">畫廊</a></li>
+    <li><a href="#collateral">平行展</a></li>
+    <li><a href="#map">地圖</a></li>
+  </ul>
 </nav>
 
-<!-- OVERVIEW -->
-<section id="overview">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">No.01</span>
-      <span class="section-title">總覽</span>
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">第 61 屆國際藝術展覽｜La Biennale di Venezia</div>
+  <h1 class="hero-title">威尼斯雙年展</h1>
+  <div class="hero-title-sub">In Minor Keys — 以小調</div>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">展期</div>
+      <div class="hero-meta-value">2026.05.09 – 11.22</div>
     </div>
-    <div class="stats">
-      <div class="stat"><span class="stat-num">100</span><span class="stat-label">參展國家</span></div>
-      <div class="stat"><span class="stat-num">30</span><span class="stat-label">平行展</span></div>
-      <div class="stat"><span class="stat-num">6</span><span class="stat-label">展覽區域</span></div>
-      <div class="stat"><span class="stat-num">197</span><span class="stat-label">展覽天數</span></div>
-      <div class="stat"><span class="stat-num">1895</span><span class="stat-label">創辦年份</span></div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">主展場</div>
+      <div class="hero-meta-value">Giardini ＋ Arsenale</div>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3 style="color:var(--black);margin-bottom:12px;font-size:18px;font-weight:600;">什麼是威尼斯雙年展？</h3>
-        <p style="font-size:14px;color:var(--text);line-height:1.9;">威尼斯雙年展（La Biennale di Venezia）創立於 1895 年，是全球歷史最悠久、規模最大的國際當代藝術展覽，每兩年在義大利威尼斯舉辦一次。展覽分為「主題館」（Central Pavilion）與各國「國家館」兩大部分，並設有「平行展」（Collateral Events），形成遍布全城的藝術地圖。</p>
-        <p style="font-size:14px;color:var(--text);line-height:1.9;margin-top:12px;">2026 年第 61 屆由喀麥隆裔策展人 Koyo Kouoh 策劃，但她於 2025 年 5 月不幸辭世，展覽在其核心團隊的接手下忠實呈現她的策展理念。</p>
-      </div>
-      <div class="card">
-        <h3 style="color:var(--black);margin-bottom:12px;font-size:18px;font-weight:600;">本屆六大展區</h3>
-        <div style="display:grid;gap:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);">
-            <div><span style="color:var(--red);font-weight:700;font-size:13px;">Giardini</span><span style="font-size:12px;color:var(--muted);margin-left:8px;">綠園城堡</span></div>
-            <span style="color:var(--black);font-size:13px;font-weight:500;">26 國</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);">
-            <div><span style="color:var(--black);font-weight:700;font-size:13px;">Arsenale</span><span style="font-size:12px;color:var(--muted);margin-left:8px;">軍械庫</span></div>
-            <span style="color:var(--black);font-size:13px;font-weight:500;">25 國</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);">
-            <div><span style="color:var(--black);font-weight:700;font-size:13px;">Castello</span><span style="font-size:12px;color:var(--muted);margin-left:8px;">城堡區</span></div>
-            <span style="color:var(--black);font-size:13px;font-weight:500;">21 國</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);">
-            <div><span style="color:var(--black);font-weight:700;font-size:13px;">Cannaregio</span><span style="font-size:12px;color:var(--muted);margin-left:8px;">卡納雷吉歐區</span></div>
-            <span style="color:var(--black);font-size:13px;font-weight:500;">10 國</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);">
-            <div><span style="color:var(--red);font-weight:700;font-size:13px;">Dorsoduro</span><span style="font-size:12px;color:var(--muted);margin-left:8px;">多爾索杜羅區</span></div>
-            <span style="color:var(--black);font-size:13px;font-weight:500;">5 國</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);">
-            <div><span style="color:var(--muted);font-weight:700;font-size:13px;">San Marco</span><span style="font-size:12px;color:var(--muted);margin-left:8px;">聖馬可區</span></div>
-            <span style="color:var(--black);font-size:13px;font-weight:500;">3 國</span>
-          </div>
-        </div>
-      </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">策展人</div>
+      <div class="hero-meta-value">Koyo Kouoh（1967–2025）</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">國家館</div>
+      <div class="hero-meta-value">90+ 個國家</div>
     </div>
   </div>
-</section>
+</header>
 
-<!-- CURATOR -->
-<section id="curator">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">No.02</span>
-      <span class="section-title">策展主題</span>
-    </div>
-    <div class="curator-box" style="margin-bottom:32px;">
-      <div>
-        <div class="curator-avatar">🎙</div>
-      </div>
-      <div class="curator-info">
-        <div class="curator-name">Koyo Kouoh</div>
-        <div class="curator-title">第 61 屆策展人（1967–2025）</div>
-        <p style="font-size:14px;color:var(--text);line-height:1.9;margin-bottom:16px;">出生於喀麥隆，長居瑞士巴塞爾，曾任南非開普敦 Zeitz MOCAA 博物館館長（非洲規模最大的當代藝術博物館），是非洲最具影響力的策展人之一。她以深耕後殖民敘事、非洲離散藝術及女性主義觀點著稱，深信藝術是傾聽邊緣聲音的場所。</p>
-        <p style="font-size:14px;color:var(--text);line-height:1.9;margin-bottom:16px;">2025 年 5 月，Kouoh 於策展過程中不幸辭世，享年 57 歲。La Biennale 決定在她的核心團隊——Gabe Beckhurst Feijoo、Marie Helene Pereira、Rasha Salti、Siddhartha Mitter、Rory Tsapayi——的共同接力下，完整實現她的策展願景。</p>
-        <div>
-          <span class="tag">後殖民研究</span>
-          <span class="tag">非洲當代藝術</span>
-          <span class="tag">女性主義策展</span>
-          <span class="tag">表演藝術</span>
-          <span class="tag">離散社群</span>
-        </div>
-      </div>
-    </div>
+<!-- THEME -->
+<section class="section" id="theme">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">策展主題</h2>
+    <span class="section-title-jp">Curatorial Theme</span>
+  </div>
 
-    <div class="theme-box">
-      <h2 class="big" style="margin-bottom:20px;">"In Minor Keys" — 以小調</h2>
-      <div class="theme-quote">
-        「拒絕恐怖的景觀，現在是傾聽小調的時候了——調頻至私語與低頻；去尋找那些庇護所與島嶼，在那裡，所有生命的尊嚴得以守護。」
-      </div>
-      <div class="theme-attribution">— Koyo Kouoh，策展宣言</div>
-      <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;">
-        <div>
-          <div style="color:var(--red);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-family:'Noto Sans JP',sans-serif;">音樂隱喻</div>
-          <p style="font-size:13px;color:var(--text);line-height:1.8;">「小調」在音樂理論中代表較低沉、內省的情感質地。策展以此隱喻，邀請藝術遠離宏大敘事與視覺奇觀，轉向低語、即興與詩意的持續。</p>
-        </div>
-        <div>
-          <div style="color:var(--red);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-family:'Noto Sans JP',sans-serif;">政治立場</div>
-          <p style="font-size:13px;color:var(--text);line-height:1.8;">在全球衝突與社會撕裂加劇的當下，展覽拒絕以「苦難奇觀」博取眼球，而是在細微處尋找抵抗與韌性——那些被主流歷史忽略的「次要頻率」。</p>
-        </div>
-        <div>
-          <div style="color:var(--red);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-family:'Noto Sans JP',sans-serif;">策展方法</div>
-          <p style="font-size:13px;color:var(--text);line-height:1.8;">特別關注親密性（intimacy）、即興性（improvisation）與詩意堅持（poetic persistence），邀集藝術家、詩人、表演者與電影創作者共同呈現。</p>
-        </div>
-      </div>
+  <div class="curator-box">
+    <div>
+      <div class="curator-avatar">🎙</div>
     </div>
+    <div class="curator-info">
+      <div class="curator-name">Koyo Kouoh</div>
+      <div class="curator-title">第 61 屆策展人（1967–2025）</div>
+      <p style="font-size:13px;color:var(--text);line-height:1.7;">喀麥隆裔策展人，生前為 Cape Town 當代藝術博物館（Zeitz MOCAA）館長，是首位獲邀策劃威尼斯雙年展主展的非洲裔策展人。她於 2025 年 5 月辭世，La Biennale 決定全面延續其策展理念，由她親自選定的五位策展團隊成員攜手完成這次展覽。</p>
+      <div class="curator-team">策展團隊：Gabe Beckhurst Feijoo ／ Marie Helene Pereira ／ Rasha Salti ／ Siddhartha Mitter ／ Rory Tsapayi</div>
+    </div>
+  </div>
+
+  <div class="theme-quote">
+    「In refusing the spectacle of horror, the time has come to listen to the minor keys, to tune in sotto voce to the whispers, to the lower frequencies; to find the oases, the islands, where the dignity of all living beings is safeguarded.」
+    <div style="font-size:12px;color:var(--muted);margin-top:10px;font-style:normal;letter-spacing:0.05em;">— Koyo Kouoh，策展聲明</div>
+  </div>
+
+  <div class="theme-body">
+    <p style="margin-bottom:16px;">「以小調」（In Minor Keys）靈感源自音樂——小調（minor key）既是一種作曲結構，也是一種情感共鳴。在這次展覽中，它作為策展框架，植根於傾聽、關係與情感，提出一種專注於更安靜的音調、更低頻率的展覽，強調通過親密、即興和詩意的持續性展開的藝術實踐。</p>
+    <p>展覽認為，激進的轉變正在小調中發生——那些被邊緣化的聲音、被壓低的頻率、被忽略的細語，往往蘊含著最深刻的力量。召集而來的藝術家、詩人、表演者和電影人，皆紮根於實現這些轉變的承諾之中。</p>
   </div>
 </section>
 
 <!-- VENUES -->
-<section id="venues">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">No.03</span>
-      <span class="section-title">展區指南</span>
-    </div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchVenueTab('giardini', this)">Giardini 綠園城堡</button>
-      <button class="tab-btn" onclick="switchVenueTab('arsenale', this)">Arsenale 軍械庫</button>
-      <button class="tab-btn" onclick="switchVenueTab('castello', this)">Castello 城堡區</button>
-      <button class="tab-btn" onclick="switchVenueTab('cannaregio', this)">Cannaregio</button>
-      <button class="tab-btn" onclick="switchVenueTab('dorsoduro', this)">Dorsoduro</button>
-      <button class="tab-btn" onclick="switchVenueTab('sanmarco', this)">San Marco</button>
-    </div>
+<section class="section" id="venues">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">主要展場</h2>
+    <span class="section-title-jp">Venues</span>
+  </div>
 
-    <div id="venue-giardini" class="tab-panel active">
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="color:var(--red);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:17px;">📍 Giardini（綠園城堡）</h3>
-          <p style="font-size:13px;color:var(--text);line-height:1.9;margin-bottom:12px;">建於 19 世紀，是雙年展的核心場地。園內有<strong>30 棟永久性國家展館</strong>，包括義大利、德國、美國、英國、日本、法國等大館，以及策展人主導的「中央館」（Central Pavilion）。</p>
-          <p style="font-size:13px;color:var(--text);line-height:1.9;margin-bottom:16px;">各國展館由各國政府或文化機構永久擁有，建築本身就是一部殖民與冷戰歷史的縮影——館舍風格從新古典到現代主義不一而足。</p>
-          <div style="background:var(--bg2);padding:14px;border:1px solid var(--border);">
-            <div style="font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-family:'Noto Sans JP',sans-serif;">交通</div>
-            <p style="font-size:12px;color:var(--text);">水上巴士 Vaporetto：<strong>4.2、5.2、6</strong> 號線 → "Giardini" 站</p>
-          </div>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--black);margin-bottom:16px;font-family:'Playfair Display',serif;font-size:17px;">本屆 Giardini 亮點館</h3>
-          <div style="display:grid;gap:0;border:1px solid var(--border);">
-            <div class="venue-row">
-              <div class="venue-row-left">
-                <div class="venue-country">🇬🇧 英國館</div>
-                <div class="venue-title">Predicting History: Testing Translation</div>
-                <div class="venue-artist">Lubaina Himid</div>
-                <div class="venue-note">2017 年透納獎得主；第二位代表英國的黑人女性藝術家</div>
-              </div>
-            </div>
-            <div class="venue-row">
-              <div class="venue-row-left">
-                <div class="venue-country">🇫🇷 法國館</div>
-                <div class="venue-title">Comme Saturne</div>
-                <div class="venue-artist">Yto Barrada</div>
-                <div class="venue-note">摩洛哥裔法國藝術家；探索革命與背叛的辯證關係</div>
-              </div>
-            </div>
-            <div class="venue-row">
-              <div class="venue-row-left">
-                <div class="venue-country">🇩🇪 德國館</div>
-                <div class="venue-title">Ruin</div>
-                <div class="venue-artist">Henrike Naumann & Sung Tieu</div>
-                <div class="venue-note">探索廢墟：經濟、社會與道德的崩解</div>
-              </div>
-            </div>
-            <div class="venue-row">
-              <div class="venue-row-left">
-                <div class="venue-country">🇯🇵 日本館</div>
-                <div class="venue-title">Grass Babies, Moon Babies</div>
-                <div class="venue-artist">Ei Arakawa-Nash</div>
-                <div class="venue-note">出生福島、旅居洛杉磯的表演藝術家；探索集體性與主體性</div>
-              </div>
-            </div>
-            <div class="venue-row" style="border-bottom:none;">
-              <div class="venue-row-left">
-                <div class="venue-country">🇺🇸 美國館</div>
-                <div class="venue-title">Call Me the Breeze</div>
-                <div class="venue-artist">Alma Allen</div>
-                <div class="venue-note">雕塑家；有機形態探索自然與人類意識的邊界</div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <div class="venue-row">
+    <div class="venue-icon">🌳</div>
+    <div class="venue-info">
+      <div class="venue-name">Giardini della Biennale</div>
+      <span class="venue-tag">核心展場</span>
+      <div class="venue-desc">
+        建於 1895 年，是威尼斯雙年展最具歷史意義的場地。佔地約 5 萬平方公尺，設有 30 個永久性國家館建築，以及面積達 3,000 平方公尺的中央展館（Padiglione Centrale）。各國依據各自建築空間呈現展覽，建築本身亦成為展覽的一部分。<br><br>
+        <a href="https://maps.google.com/?q=45.4289,12.3563" target="_blank" style="font-size:12px;color:var(--red);text-decoration:none;">📍 在 Google Maps 查看 →</a>
       </div>
     </div>
+  </div>
 
-    <div id="venue-arsenale" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="color:var(--black);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:17px;">⚓ Arsenale（軍械庫）</h3>
-          <p style="font-size:13px;color:var(--text);line-height:1.9;margin-bottom:12px;">威尼斯共和國時代的海軍造船廠，壯觀的磚造建築群綿延逾 300 公尺。其中<strong>Corderie（繩索廠）</strong>是主要展場，由策展人策劃「主題展」，同時容納 25 個國家館。</p>
-          <p style="font-size:13px;color:var(--text);line-height:1.9;margin-bottom:16px;">Arsenale 的展覽通常更具實驗性，空間感強烈，適合大型裝置與沉浸式作品。</p>
-          <div style="background:var(--bg2);padding:14px;border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--blue);letter-spacing:2px;margin-bottom:8px;">交通</div>
-            <p style="font-size:12px;color:var(--muted);">水上巴士：<strong>1、4.1、4.2</strong> 號線 → "Arsenale" 站</p>
-            <p style="font-size:12px;color:var(--muted);margin-top:4px;">從 Giardini 步行約 10 分鐘</p>
-          </div>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--black);margin-bottom:16px;font-family:'Playfair Display',serif;font-size:17px;">Arsenale 亮點展館</h3>
-          <div style="display:grid;gap:8px;">
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--gold);">
-              <div style="font-size:12px;color:var(--gold);">🇮🇹 義大利館</div>
-              <div style="font-size:13px;color:var(--black);">Chiara Camoni — <em>Con te con tutto</em></div>
-              <div style="font-size:11px;color:var(--muted);margin-top:4px;">以植物、礦物、紡織品探索人與非人的共同存在關係</div>
-            </div>
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--blue);">
-              <div style="font-size:12px;color:var(--blue);">🇸🇬 新加坡館</div>
-              <div style="font-size:13px;color:var(--black);">Amanda Heng Liang Ngim — <em>A Pause</em></div>
-              <div style="font-size:11px;color:var(--muted);margin-top:4px;">女性主義行為藝術先驅；沉思性的身體與記憶裝置</div>
-            </div>
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--accent);">
-              <div style="font-size:12px;color:var(--accent);">🇵🇭 菲律賓館</div>
-              <div style="font-size:13px;color:var(--black);">Jon Cuyson — <em>Sea of Love / Dagat ng Pag-ibig</em></div>
-              <div style="font-size:11px;color:var(--muted);margin-top:4px;">以海洋為隱喻探索愛、失落與島嶼身份</div>
-            </div>
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--green);">
-              <div style="font-size:12px;color:var(--green);">🇸🇦 沙烏地館</div>
-              <div style="font-size:13px;color:var(--black);">Dana Awartani — <em>May your tears never dry...</em></div>
-              <div style="font-size:11px;color:var(--muted);margin-top:4px;">巴勒斯坦裔藝術家；以傳統幾何圖紋哀悼文化破壞</div>
-            </div>
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--red);">
-              <div style="font-size:12px;color:var(--red);">🇺🇦 烏克蘭館</div>
-              <div style="font-size:13px;color:var(--black);">Zhanna Kadyrova — <em>Security Guarantees</em></div>
-              <div style="font-size:11px;color:var(--muted);margin-top:4px;">橫跨 Arsenale 與 Giardini；以戰時廢墟材料創作</div>
-            </div>
-          </div>
-        </div>
+  <div class="venue-row">
+    <div class="venue-icon">⚓</div>
+    <div class="venue-info">
+      <div class="venue-name">Arsenale di Venezia</div>
+      <span class="venue-tag">核心展場</span>
+      <div class="venue-desc">
+        威尼斯共和國時期的造船廠，建於12世紀，曾是歐洲最大的工業建築群。其中的 Corderie（製繩廠）全長約300公尺，是主展覽「In Minor Keys」的主要場地之一，巨大的磚造拱頂空間為藝術作品提供了震撼人心的展示背景。<br><br>
+        <a href="https://maps.google.com/?q=45.4294,12.3523" target="_blank" style="font-size:12px;color:var(--red);text-decoration:none;">📍 在 Google Maps 查看 →</a>
       </div>
     </div>
+  </div>
 
-    <div id="venue-castello" class="tab-panel">
-      <div class="card">
-        <h3 style="color:var(--black);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:17px;">🏰 Castello 區（21 個展館）</h3>
-        <p style="font-size:13px;color:var(--text);line-height:1.9;margin-bottom:20px;">Castello 是威尼斯最大的城區，從 Giardini 延伸至老城東端。展館散布於宮殿、舊教堂、工廠等歷史建築中，呈現最多元的空間體驗。需步行穿梭小巷尋訪，是「城市尋寶」體驗的精華所在。</p>
-        <div class="grid-2" style="gap:10px;">
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--accent);margin-bottom:4px;">🇦🇿 亞塞拜然 · Palazzo del Tana</div>
-            <div style="font-size:13px;color:var(--black);">Faig Ahmed — <em>The Attention</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">以像素化地毯裝置解構傳統與數位的邊界</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--accent);margin-bottom:4px;">🇪🇹 衣索比亞 · Palazzo Bollani</div>
-            <div style="font-size:13px;color:var(--black);">Tegene Kunbi — <em>Shapes of Silence</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">抽象繪畫探索色彩、光線與靜默的精神向度</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--accent);margin-bottom:4px;">🇱🇹 立陶宛 · Fucina del Futuro</div>
-            <div style="font-size:13px;color:var(--black);">Eglė Budvytytė — <em>animism sings anarchy</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">影像與表演藝術家；探索萬物有靈論與集體身體</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--accent);margin-bottom:4px;">🇳🇷 諾魯 · Spazio Castello</div>
-            <div style="font-size:13px;color:var(--black);"><em>AIM Inundated: Imagining Life After Land</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">太平洋島國面對海平面上升的生存想像——氣候最前線聲音</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--accent);margin-bottom:4px;">🇰🇬 吉爾吉斯 · Ex Chiesa di Santa Caterina</div>
-            <div style="font-size:13px;color:var(--black);">Alexey Morosov — <em>Belek</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">中亞遊牧文化的當代轉譯</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--accent);margin-bottom:4px;">🇸🇳 塞內加爾 · Palazzo Navagero</div>
-            <div style="font-size:13px;color:var(--black);">Caroline Gueye — <em>« WURUS* »</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">探索西非文化中「根源」的多重含義</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="venue-cannaregio" class="tab-panel">
-      <div class="card">
-        <h3 style="color:var(--black);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:17px;">🌊 Cannaregio 區（10 個展館）</h3>
-        <p style="font-size:13px;color:var(--text);line-height:1.9;margin-bottom:20px;">威尼斯西北方的傳統居住區，以 Palazzo Mora 為核心。運河縱橫，猶太人聚居區（Ghetto）也在此區，歷史積澱深厚。</p>
-        <div class="grid-2" style="gap:10px;">
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--green);margin-bottom:4px;">🇭🇹 海地 · Palazzo Albrizzi-Capello</div>
-            <div style="font-size:13px;color:var(--black);">Enock Placide — <em>Yelena's Garden 2025–2026</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">以花園作為創傷後修復的象徵空間</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--green);margin-bottom:4px;">🇲🇩 摩爾多瓦 · Chiesa dei Santi Geremia</div>
-            <div style="font-size:13px;color:var(--black);">Pavel Brăila — <em>On the Thousand and Second Night</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">概念藝術家；以東歐後社會主義記憶為題</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--green);margin-bottom:4px;">🇮🇩 印尼 · Scuola Internazionale di Grafica</div>
-            <div style="font-size:13px;color:var(--black);"><em>Printing the Unprinted</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">探索印刷作為地下政治抵抗媒介的歷史</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--green);margin-bottom:4px;">🇸🇨 塞席爾 · European Cultural Centre</div>
-            <div style="font-size:13px;color:var(--black);">Egbert Marday — <em>Existence on an island</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">島嶼身份、脆弱性與海洋生態的視覺詩學</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="venue-dorsoduro" class="tab-panel">
-      <div class="card">
-        <h3 style="color:var(--black);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:17px;">🎨 Dorsoduro 區（5 個展館）</h3>
-        <p style="font-size:13px;color:var(--text);line-height:1.9;margin-bottom:20px;">威尼斯南岸，藝術氛圍最濃厚的區域。Peggy Guggenheim Collection 所在地，擁有眾多美術館與畫廊。展館多選在此區的藝術機構與學院建築中。</p>
-        <div style="display:grid;gap:10px;">
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--red);margin-bottom:4px;">🇵🇰 巴基斯坦 · Ex Farmacia Solveni</div>
-            <div style="font-size:13px;color:var(--black);">Faiza Butt — <em>Punj•ab – A Sublime Terrain</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">結合細密畫傳統與當代媒材，探索旁遮普地景與文化創傷</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--red);margin-bottom:4px;">🇸🇾 敘利亞 · Università IUAV Venezia</div>
-            <div style="font-size:13px;color:var(--black);">Sara Shamma — <em>The Tower Tomb of Palmyra</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">以帕爾米拉古城遺址為主題，哀悼戰爭對文明遺產的摧毀</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--red);margin-bottom:4px;">🇬🇪 喬治亞 · Palazzo Querini</div>
-            <div style="font-size:13px;color:var(--black);"><em>Modern Argonauts – Georgian Crossroads</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">以阿爾戈英雄神話重探高加索地區的歷史交叉路口</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="venue-sanmarco" class="tab-panel">
-      <div class="card">
-        <h3 style="color:var(--black);margin-bottom:12px;font-family:'Playfair Display',serif;font-size:17px;">🏛 San Marco 區（3 個展館）</h3>
-        <p style="font-size:13px;color:var(--text);line-height:1.9;margin-bottom:20px;">威尼斯最著名的觀光核心區，聖馬可廣場周邊。展館數量雖少，但選址往往是歷史最悠久的宮殿與文化空間，象徵意涵豐富。</p>
-        <div style="display:grid;gap:10px;">
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">🇧🇦 波士尼亞與赫塞哥維納 · Palazzo Malipiero</div>
-            <div style="font-size:13px;color:var(--black);">Mladen Bundalo — <em>Domus Diasporica</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">探索離散與歸屬的建築詩學</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">🇵🇹 葡萄牙 · Fondaco Marcello</div>
-            <div style="font-size:13px;color:var(--black);">Alexandre Estrela — <em>RedSkyFalls</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">影像裝置藝術家；以電影語言探索知覺與現實的邊界</div>
-          </div>
-          <div style="padding:12px;background:var(--bg2);border:1px solid var(--border);">
-            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">🇻🇳 越南 · Ca' Faccanon</div>
-            <div style="font-size:13px;color:var(--black);"><em>Viet Nam: Art in the Global Flow</em></div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">審視越南當代藝術在全球藝術市場中的位置與流動</div>
-          </div>
-        </div>
+  <div class="venue-row">
+    <div class="venue-icon">🏛</div>
+    <div class="venue-info">
+      <div class="venue-name">威尼斯各歷史宮殿</div>
+      <span class="venue-tag">分散展場</span>
+      <div class="venue-desc">
+        除 Giardini 與 Arsenale 兩大主場外，國家館與平行展也分布於威尼斯各區——Dorsoduro、San Marco、Cannaregio、Santa Croce、Castello 等——借用歷史宮殿、教堂、修道院作為展覽空間，形成全城皆展場的獨特體驗。
       </div>
     </div>
   </div>
 </section>
 
-<!-- NATIONAL PAVILIONS FULL LIST -->
-<section id="pavilions">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">No.04</span>
-      <span class="section-title">完整國家館導覽</span>
+<!-- NATIONAL PAVILIONS -->
+<section class="section" id="pavilions">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">重點國家館</h2>
+    <span class="section-title-jp">National Pavilions</span>
+  </div>
+
+  <div class="pavilion-grid">
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇬🇧</span>
+      <div class="pavilion-country">Great Britain</div>
+      <div class="pavilion-artist">Lubaina Himid</div>
+      <div class="pavilion-show">"Predicting History: Testing Translation"</div>
+      <div class="pavilion-desc">2017年透納獎得主，是繼1980年代後首位在英國館展出的黑人女性藝術家。以大型多聯畫、沉浸式裝置和與Magda Stawarska共同創作的聲景，探索移民、流離與家園的複雜命題，鮮豔色彩與超現實場景交織成充滿敘事張力的展覽空間。</div>
+      <div class="pavilion-curator">策展：英國文化協會（British Council）</div>
     </div>
-    <input type="text" class="search-box" placeholder="🔍 搜尋國家、藝術家或展覽標題..." onkeyup="filterPavilions(this.value)">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="filterByArea('all', this)">全部</button>
-      <button class="tab-btn" onclick="filterByArea('giardini', this)">Giardini</button>
-      <button class="tab-btn" onclick="filterByArea('arsenale', this)">Arsenale</button>
-      <button class="tab-btn" onclick="filterByArea('castello', this)">Castello</button>
-      <button class="tab-btn" onclick="filterByArea('cannaregio', this)">Cannaregio</button>
-      <button class="tab-btn" onclick="filterByArea('dorsoduro', this)">Dorsoduro</button>
-      <button class="tab-btn" onclick="filterByArea('sanmarco', this)">San Marco</button>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇮🇹</span>
+      <div class="pavilion-country">Italy</div>
+      <div class="pavilion-artist">Chiara Camoni</div>
+      <div class="pavilion-show">"Con te con tutto"（與你，與一切同在）</div>
+      <div class="pavilion-desc">Camoni長期以天然材料為創作核心，本次裝置融合植物、礦物元素、紡織品與手作形式，在時間與互動中不斷演化，邀請觀者反思我們如何在與他者（包括非人類存在）的關係中共同生活與製造。</div>
+      <div class="pavilion-curator">策展：Cecilia Canziani｜文化部公開徵選</div>
     </div>
-    <div class="pavilion-grid" id="pavilionGrid"></div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇦🇺</span>
+      <div class="pavilion-country">Australia</div>
+      <div class="pavilion-artist">Khaled Sabsabi</div>
+      <div class="pavilion-show">澳洲館展覽</div>
+      <div class="pavilion-desc">黎巴嫩裔澳洲藝術家，跨媒材創作，探索人類集體性與身份政治的複雜關係。曾因一場早期影像作品引發爭議，在藝術界廣泛聲援下獲得重新確認，並受策展人 Koyo Kouoh 親邀同時參展主展覽「In Minor Keys」。</div>
+      <div class="pavilion-curator">策展：Michael Dagostino｜Creative Australia 委託</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇯🇵</span>
+      <div class="pavilion-country">Japan</div>
+      <div class="pavilion-artist">Ei Arakawa-Nash</div>
+      <div class="pavilion-show">"Grass Babies, Moon Babies"</div>
+      <div class="pavilion-desc">生於福島、現居洛杉磯的日裔美籍表演藝術家，持續以合作的方式不斷動搖主體性的穩定假設。通過表演、繪畫與裝置交融的實踐，探索身份、行動與集體想像之間的邊界。</div>
+      <div class="pavilion-curator">日本國際交流基金會（The Japan Foundation）</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇺🇸</span>
+      <div class="pavilion-country">United States</div>
+      <div class="pavilion-artist">Jeffrey Gibson</div>
+      <div class="pavilion-show">"The space in which to place me"</div>
+      <div class="pavilion-desc">密西西比州Choctaw Nation與切羅基族裔藝術家，以鮮豔的色彩、傳統原住民工藝（珠繡、流蘇）與當代政治表達融合，建構出強烈的身份宣言。是首位以美洲原住民身份代表美國館的藝術家。</div>
+      <div class="pavilion-curator">Patton Hindle / Kathleen Ash-Milby</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇩🇪</span>
+      <div class="pavilion-country">Germany</div>
+      <div class="pavilion-artist">Yael Bartana</div>
+      <div class="pavilion-show">德國館展覽</div>
+      <div class="pavilion-desc">以色列裔藝術家，以影像與表演探索國家神話、集體記憶與政治儀式的建構過程。在德國館這座歷史建築中，她的作品直面建築本身的法西斯美學遺產，提出對民族主義符號的深刻質疑。</div>
+      <div class="pavilion-curator">Institut für Auslandsbeziehungen (ifa)</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇫🇷</span>
+      <div class="pavilion-country">France</div>
+      <div class="pavilion-artist">Julien Creuzet</div>
+      <div class="pavilion-show">法國館展覽</div>
+      <div class="pavilion-desc">瓜地洛普裔法國藝術家，以詩意、感官的方式將影像、聲音、雕塑融為一體，探索加勒比海身份、殖民歷史與非洲離散文化。其作品語言流動而充滿詩意，拒絕單一的敘事框架。</div>
+      <div class="pavilion-curator">Institut français / 法國文化部</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇧🇷</span>
+      <div class="pavilion-country">Brazil</div>
+      <div class="pavilion-artist">Jonathas de Andrade</div>
+      <div class="pavilion-show">巴西館展覽</div>
+      <div class="pavilion-desc">來自阿拉戈亞斯州的藝術家，以影像、裝置與表演揭露巴西社會的勞動、階級與歷史創傷。善用日常物件與身體語言，將個人記憶轉化為對集體歷史的批判性詩學。</div>
+      <div class="pavilion-curator">FUNARTE（巴西國家藝術基金會）</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇳🇬</span>
+      <div class="pavilion-country">Nigeria</div>
+      <div class="pavilion-artist">Precious Okoyomon</div>
+      <div class="pavilion-show">奈及利亞館展覽</div>
+      <div class="pavilion-desc">尼日利亞裔藝術家，以植物生長、腐朽、再生為媒介，創造充滿感官刺激的沉浸式裝置。其作品探索黑人身體與自然環境之間的關係，以及殖民主義對生態與人類的雙重影響。</div>
+      <div class="pavilion-curator">奈及利亞聯邦文化創意藝術部</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇰🇷</span>
+      <div class="pavilion-country">South Korea</div>
+      <div class="pavilion-artist">Koo Jeong A</div>
+      <div class="pavilion-show">韓國館展覽</div>
+      <div class="pavilion-desc">以細膩、難以察覺的方式介入空間的藝術家，善用螢光粉末、微型裝置和感知邊界的變化，創造出詩意的沉默與缺席。其工作跨越繪畫、雕塑、影像與香氣等多重感官維度。</div>
+      <div class="pavilion-curator">Arts Council Korea（藝術委員會韓國）</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇭🇰</span>
+      <div class="pavilion-country">Hong Kong（平行展）</div>
+      <div class="pavilion-artist">Kingsley Ng ＋ Angel Hui</div>
+      <div class="pavilion-show">港威連結展</div>
+      <div class="pavilion-desc">Kingsley Ng 以場域特定裝置將空間轉化為冥想體驗；Angel Hui 以工筆技法與日常物件的融合，重新詮釋傳統繪畫語言。展覽探索香港與威尼斯兩座水城之間的詩意聯繫。</div>
+      <div class="pavilion-curator">香港藝術館 × 香港藝術發展局｜Ramo della Tana, Castello</div>
+    </div>
+
+    <div class="pavilion-card">
+      <span class="pavilion-flag">🇨🇳</span>
+      <div class="pavilion-country">China</div>
+      <div class="pavilion-artist">中國藝術代表團</div>
+      <div class="pavilion-show">中國館展覽</div>
+      <div class="pavilion-desc">中國館位於 Arsenale 區域，長期呈現中國當代藝術的多元面貌，探索全球化語境下中國藝術家對傳統與當代、東方與西方的對話與重新詮釋。</div>
+      <div class="pavilion-curator">中國對外文化集團｜中國文化和旅遊部</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY EXHIBITIONS -->
+<section class="section" id="galleries">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">重要畫廊展覽</h2>
+    <span class="section-title-jp">Gallery Shows</span>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- Gagosian -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Gagosian</div>
+        <div class="gallery-artist">Jenny Saville</div>
+        <div class="gallery-show">"Continuum"</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4408,12.3275" target="_blank">Ca'Pesaro, Santa Croce 2076</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>London / New York / Paris / Hong Kong</span>
+        </div>
+        <div class="gallery-desc">英國畫家Jenny Saville以其大型人體畫聞名，對人體的肉感、傷痕與存在性的深刻描繪挑戰了傳統的美學標準。Ca'Pesaro是威尼斯現代美術館所在，Gagosian選此地為Saville舉辦個展，展現其在藝術史脈絡下的重要地位。</div>
+      </div>
+    </div>
+
+    <!-- Hauser & Wirth - Lorna Simpson -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Hauser &amp; Wirth</div>
+        <div class="gallery-artist">Lorna Simpson</div>
+        <div class="gallery-show">"Reverb"</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4331,12.3378" target="_blank">H&amp;W Venice, Dorsoduro</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>New York / London / Los Angeles / Zurich</span>
+        </div>
+        <div class="gallery-desc">美國觀念藝術家Lorna Simpson以照片、文字與影像的組合探索身份、記憶與種族政治。長期關注黑人女性在視覺文化中的再現問題，其作品語言精煉而充滿政治張力。</div>
+      </div>
+    </div>
+
+    <!-- Hauser & Wirth - Zoe Leonard -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Hauser &amp; Wirth</div>
+        <div class="gallery-artist">Zoe Leonard</div>
+        <div class="gallery-show">"Analogue"</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4331,12.3378" target="_blank">H&amp;W Venice, Dorsoduro</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>New York / London</span>
+        </div>
+        <div class="gallery-desc">Zoe Leonard以攝影、雕塑和裝置藝術探索日常事物的詩意、失落與變遷。她的長期計畫《Analogue》記錄全球城市街道上消失中的獨立小店，是對全球化浪潮下地方性文化消逝的深情目擊。</div>
+      </div>
+    </div>
+
+    <!-- Perrotin - Alma Allen -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Perrotin</div>
+        <div class="gallery-artist">Alma Allen</div>
+        <div class="gallery-show">個展</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4332,12.3360" target="_blank">Perrotin Venice</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.06 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>Paris / New York / Seoul / Shanghai</span>
+        </div>
+        <div class="gallery-desc">美國雕塑家Alma Allen長居墨西哥，以有機的自然形態——木材、石材和青銅——雕塑出彷彿具有生命的生物形態。其作品流露出對自然界的深刻敬意，在原始與精緻之間找到獨特的平衡。</div>
+      </div>
+    </div>
+
+    <!-- Pace - Yto Barrada -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Pace Gallery</div>
+        <div class="gallery-artist">Yto Barrada</div>
+        <div class="gallery-show">個展</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4320,12.3340" target="_blank">Pace Venice</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>New York / London / Seoul / Hong Kong</span>
+        </div>
+        <div class="gallery-desc">摩洛哥裔法國藝術家Yto Barrada以攝影、影像、裝置和文物探索摩洛哥北部港市丹吉爾的歷史與當代面貌，關注移民、殖民遺緒與後殖民身份。她同時創立了丹吉爾電影圖書館，致力於文化保存工作。</div>
+      </div>
+    </div>
+
+    <!-- Pace - Lee Ufan -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Pace Gallery</div>
+        <div class="gallery-artist">Lee Ufan</div>
+        <div class="gallery-show">"Dialogue"</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4320,12.3340" target="_blank">Pace Venice</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>New York / Seoul / Paris / Tokyo</span>
+        </div>
+        <div class="gallery-desc">韓裔日本藝術家，物派（Mono-ha）運動核心人物。以未加工的石頭、鐵板與空白空間創造極簡主義對話，探索物質與空間之間的緊張關係。其藝術哲學深受現象學與禪宗影響，強調「相遇」的瞬間性與永恆性。</div>
+      </div>
+    </div>
+
+    <!-- White Cube - Michael Armitage -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">White Cube</div>
+        <div class="gallery-artist">Michael Armitage</div>
+        <div class="gallery-show">"Paradise Edict"</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4370,12.3282" target="_blank">White Cube Venice</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>London / New York / Hong Kong / Paris</span>
+        </div>
+        <div class="gallery-desc">肯亞裔英國畫家，以東非樹皮布（lubugo bark cloth）為畫布，融合東非傳統圖像語言與西方現代繪畫傳統，描繪政治動盪、神話敘事與日常生活並置的世界，充滿夢境般的詩意張力。</div>
+      </div>
+    </div>
+
+    <!-- Gladstone - Shirin Neshat -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Gladstone Gallery</div>
+        <div class="gallery-artist">Shirin Neshat</div>
+        <div class="gallery-show">"Land of Dreams"</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4350,12.3380" target="_blank">Gladstone Venice</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>New York / Brussels / Seoul</span>
+        </div>
+        <div class="gallery-desc">伊朗裔美國藝術家，以攝影和影像探索伊斯蘭世界中的女性、身份與政治。其代表作《女人》系列以波斯詩文覆蓋的黑白肖像震撼全球，威尼斯雙年展曾授予她金獅獎最佳影片。</div>
+      </div>
+    </div>
+
+    <!-- Zwirner - Barbara Kruger -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">David Zwirner</div>
+        <div class="gallery-artist">Barbara Kruger</div>
+        <div class="gallery-show">"Thinking of You. I Mean Me. I Mean You."</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4360,12.3320" target="_blank">Zwirner Venice</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>New York / London / Los Angeles / Paris / Hong Kong</span>
+        </div>
+        <div class="gallery-desc">美國概念藝術家，以大膽的黑白紅圖像和直接的文字衝撞，挑戰消費主義、父權制度與權力結構。她的作品幾乎成為當代批判視覺文化的代名詞，在全球各大公共空間留下深刻印記。</div>
+      </div>
+    </div>
+
+    <!-- Axel Vervoordt -->
+    <div class="gallery-card">
+      <div class="gallery-header" style="background:var(--bg2);">
+        <div class="gallery-logo">Axel Vervoordt Gallery</div>
+        <div class="gallery-artist">群展</div>
+        <div class="gallery-show">"MA — 間"</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4316,12.3272" target="_blank">Palazzo Fortuny, San Marco 3780</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>Antwerp / Venice / Tokyo</span>
+        </div>
+        <div class="gallery-desc">比利時傳奇收藏家暨藝術商Axel Vervoordt以 Palazzo Fortuny 為據點，每屆威尼斯雙年展期間策劃跨文化、跨時代的群展。「MA（間）」探索日本美學概念中「間」——空間、時間、空白的詩意——在東西方藝術語境中的對話。</div>
+      </div>
+    </div>
+
+    <!-- Levy Gorvy Dayan -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Lévy Gorvy Dayan</div>
+        <div class="gallery-artist">精選展覽</div>
+        <div class="gallery-show">威尼斯雙年展特展</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.4345,12.3350" target="_blank">Venice Exhibition Space</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.09 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>New York / London / Paris / Hong Kong / Zurich</span>
+        </div>
+        <div class="gallery-desc">由 Brett Gorvy、Dominique Lévy 與 Amalia Dayan 共同創立，以現代與當代藝術的深度研究著稱，代理藝術家橫跨多個世代，在威尼斯雙年展期間舉辦具有學術深度的特展，是重要的一級市場參與者。</div>
+      </div>
+    </div>
+
+    <!-- Modern Art - Sanya Kantarovsky (NEW) -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-logo">Modern Art</div>
+        <div class="gallery-artist">Sanya Kantarovsky<span class="new-badge">★ 藝術家清單</span></div>
+        <div class="gallery-show">"Basic Failure"</div>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📍</span>
+          <span><a href="https://maps.google.com/?q=45.43301,12.32685" target="_blank">Palazzo Loredan, Campo Santo Stefano, San Marco</a></span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">📅</span>
+          <span>2026.05.06 – 11.22</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🌐</span>
+          <span>主辦：Modern Art (Stuart Shave)，London / Paris</span>
+        </div>
+        <div class="gallery-row">
+          <span class="gallery-row-icon">🤝</span>
+          <span>代理畫廊：Capitain Petzel (Berlin) · Takaishii Gallery (Tokyo)</span>
+        </div>
+        <div class="gallery-desc">俄裔美國畫家，現居紐約。以油彩描繪充滿心理張力的人物場景，融合漫畫美學、東歐表現主義與文學敘事，探索羞恥、慾望、失敗與荒誕的人際關係。展覽題目「Basic Failure」呼應其一貫對人類根本性脆弱的溫柔凝視。本次展覽由 Modern Art（Stuart Shave 主理）獨立主辦。</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- COLLATERAL EVENTS -->
-<section id="collateral">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">No.05</span>
-      <span class="section-title">平行展 Collateral Events</span>
+<section class="section" id="collateral">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">平行展 / 附屬活動</h2>
+    <span class="section-title-jp">Collateral Events</span>
+  </div>
+
+  <div class="collateral-list">
+
+    <div class="collateral-item">
+      <div class="collateral-rank">1</div>
+      <div class="collateral-body">
+        <div class="collateral-org">Kiran Nadar Museum of Art（KNMA）</div>
+        <div class="collateral-title">Of Woman Born</div>
+        <div class="collateral-artist">Nalini Malani</div>
+        <div class="collateral-meta">📍 威尼斯市區場館｜策展：Roobina Karode｜2026.05.09 – 11.22</div>
+        <div class="collateral-desc">印度當代藝術先驅Nalini Malani以 67 個動畫片段橫跨9條影像通道，創造沉浸式影像裝置空間。長達20分鐘的聲景交織神話、記憶與女性聲音，借用古希臘神話《奧瑞斯提亞》詰問地緣政治邊界，以及女性在全球衝突中所承受的暴力。</div>
+      </div>
     </div>
-    <p style="font-size:14px;color:var(--text);line-height:1.9;margin-bottom:32px;">平行展由 La Biennale 認可但獨立運作，散布全城各處。下列依主辦機構重要度排名：<strong style="color:var(--black);">T1</strong> 為國際級博物館／精品基金會，<strong>T2</strong> 為國家文化單位，其餘按字母排序。</p>
-    <div class="grid-3" id="collateralGrid"></div>
+
+    <div class="collateral-item">
+      <div class="collateral-rank">2</div>
+      <div class="collateral-body">
+        <div class="collateral-org">Associazione Arte Continua × FAI – Fondo per l'Ambiente Italiano</div>
+        <div class="collateral-title">Hybrids</div>
+        <div class="collateral-artist">Leandro Erlich</div>
+        <div class="collateral-meta">📍 Biblioteca Nazionale Marciana｜策展：Marcello Dantas｜2026.05.09 – 11.22</div>
+        <div class="collateral-desc">阿根廷藝術家Leandro Erlich以約20件作品——包含數件全新未展出雕塑——在威尼斯國家圖書館這座文藝復興建築內探索雕塑實踐與空間的對話。以其標誌性的錯視裝置著稱，使觀者對現實認知產生根本性的動搖。支持畫廊：Galleria Continua。</div>
+      </div>
+    </div>
+
+    <div class="collateral-item">
+      <div class="collateral-rank">3</div>
+      <div class="collateral-body">
+        <div class="collateral-org">香港藝術館 × 香港藝術發展局</div>
+        <div class="collateral-title">雙城詩學：香港 × 威尼斯</div>
+        <div class="collateral-artist">Kingsley Ng ＋ Angel Hui</div>
+        <div class="collateral-meta">📍 Ramo della Tana, Castello 2126｜2026.05.09 – 11.22</div>
+        <div class="collateral-desc">Kingsley Ng 以場域特定裝置把空間轉化為冥想體驗；Angel Hui 以工筆（gongbi）技法融入日常物件，重新詮釋傳統繪畫語言。展覽探索香港與威尼斯兩座水城之間共通的詩意節奏與城市記憶。</div>
+      </div>
+    </div>
+
+    <div class="collateral-item">
+      <div class="collateral-rank">4</div>
+      <div class="collateral-body">
+        <div class="collateral-org">Rolex 贊助 / 多個機構聯合</div>
+        <div class="collateral-title">Mentors and Protégés</div>
+        <div class="collateral-artist">不同組合的導師與學生藝術家</div>
+        <div class="collateral-meta">📍 威尼斯多個場館｜2026.05.09 – 11.22</div>
+        <div class="collateral-desc">勞力士「提攜英才計劃」（Mentor and Protégé Arts Initiative）是全球最具影響力的藝術傳承計畫之一，每兩年在威尼斯雙年展期間展示師徒合作成果，橫跨視覺藝術、電影、舞蹈、音樂和戲劇各領域。</div>
+      </div>
+    </div>
+
+    <div class="collateral-item">
+      <div class="collateral-rank">5</div>
+      <div class="collateral-body">
+        <div class="collateral-org">Africa Museum（Royal Museum for Central Africa, Tervuren）</div>
+        <div class="collateral-title">Unfinished Conversations</div>
+        <div class="collateral-artist">多位非洲當代藝術家</div>
+        <div class="collateral-meta">📍 威尼斯市區場館｜2026.05.09 – 11.22</div>
+        <div class="collateral-desc">比利時皇家非洲博物館呈現的平行展，聚焦後殖民時期非洲藝術家對歷史敘事的重新書寫與再詮釋，與威尼斯雙年展主題「以小調」形成深層呼應。</div>
+      </div>
+    </div>
+
+    <div class="collateral-item">
+      <div class="collateral-rank">6</div>
+      <div class="collateral-body">
+        <div class="collateral-org">Fondazione Querini Stampalia</div>
+        <div class="collateral-title">特展</div>
+        <div class="collateral-artist">多位藝術家</div>
+        <div class="collateral-meta">📍 Fondazione Querini Stampalia, Castello｜2026.05.09 – 11.22</div>
+        <div class="collateral-desc">威尼斯本地重要藝術基金會，每屆雙年展期間均委託藝術家與建築師創作場域特定作品，建立在歷史宮殿空間與當代創作之間的持續對話傳統。</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<!-- GALLERY SECTION -->
-<section id="galleries">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">No.06</span>
-      <span class="section-title">畫廊合作展覽</span>
-    </div>
-    <p style="font-size:14px;color:var(--text);line-height:1.9;margin-bottom:12px;">威尼斯雙年展期間，全球頂級畫廊同步在城中各處推出同期展覽——有些直接代理國家館藝術家，有些獨立策劃大型個展。這些展覽雖非官方雙年展一部分，卻構成整個藝術週的重要生態，是行家必訪的隱藏節目。</p>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:28px;">
-      <span style="color:var(--red);">●</span> 畫廊自主展覽 &nbsp;
-      <span style="color:var(--black);">●</span> 代理國家館藝術家 &nbsp;
-      <span style="color:var(--muted);">●</span> 主題展參展
-    </p>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;" id="galleryGrid">
-
-      <!-- GAGOSIAN -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;">GAGO<br>SIAN</div>
-          <div>
-            <div class="gallery-name">Gagosian</div>
-            <div class="gallery-tier">Mega Gallery · 紐約/倫敦/巴黎…</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Jenny Saville <span class="gallery-badge badge-parallel">個展</span></div>
-          <div class="gallery-show">大型個展</div>
-          <div class="gallery-venue-tag">📍 Ca' Pesaro, Santa Croce 2076</div>
-          <div class="gallery-desc">英國最重要的具象畫家之一，以巨幅肉身油畫著稱——皮膚、脂肪、傷疤構成震撼人心的肉體史詩。Ca' Pesaro 是威尼斯現代美術館所在地，提供她作品所需的龐大空間。Gagosian 選擇此地作為雙年展期間旗艦展出，是本屆畫廊版塊最受矚目的個展之一。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Ca'+Pesaro+Santa+Croce+2076+Venice" target="_blank">📍 Google Maps</a>
-          <div class="gallery-connections" style="margin-top:10px;">代理藝術家亦包含本屆雙年展多位參展者</div>
-        </div>
-      </div>
-
-      <!-- HAUSER & WIRTH 1 -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:9px;">H&amp;W</div>
-          <div>
-            <div class="gallery-name">Hauser &amp; Wirth</div>
-            <div class="gallery-tier">Mega Gallery · 蘇黎世/倫敦/紐約…</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Lorna Simpson <span class="gallery-badge badge-parallel">個展</span></div>
-          <div class="gallery-show">平行個展</div>
-          <div class="gallery-venue-tag">📍 Punta della Dogana</div>
-          <div class="gallery-desc">美國攝影與影像裝置藝術家，長期探索種族、性別與記憶的交叉地帶。Punta della Dogana 是 Pinault Collection 旗下的重量級展覽空間，選擇 Simpson 在此呈現個展，是對她在黑人女性主義藝術史中重要地位的強力宣示。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Punta+della+Dogana+Venice" target="_blank">📍 Google Maps</a>
-        </div>
-      </div>
-
-      <!-- HAUSER & WIRTH 2 -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:9px;">H&amp;W</div>
-          <div>
-            <div class="gallery-name">Hauser &amp; Wirth</div>
-            <div class="gallery-tier">Mega Gallery · 蘇黎世/倫敦/紐約…</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Zoe Leonard <span class="gallery-badge badge-main">主題展</span></div>
-          <div class="gallery-show">主展 "In Minor Keys" 參展</div>
-          <div class="gallery-venue-tag">📍 Central Pavilion, Giardini</div>
-          <div class="gallery-desc">美國概念攝影與裝置藝術家，以對消逝、失落與自然循環的詩意凝視著稱。受策展人 Koyo Kouoh 邀請加入主題展——正是「以小調」所呼喚的那種低語式凝視。Hauser &amp; Wirth 同時代理多位本屆主題展藝術家，顯示其與策展生態的深度鑲嵌。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Central+Pavilion+Giardini+Venice+Biennale" target="_blank">📍 Google Maps</a>
-        </div>
-      </div>
-
-      <!-- PERROTIN -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:10px;">PER<br>ROT<br>IN</div>
-          <div>
-            <div class="gallery-name">Perrotin</div>
-            <div class="gallery-tier">International Gallery · 巴黎/紐約/首爾…</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Alma Allen <span class="gallery-badge badge-national">🇺🇸 美國館</span></div>
-          <div class="gallery-show">Call Me the Breeze</div>
-          <div class="gallery-venue-tag">📍 Giardini — 美國館</div>
-          <div class="gallery-desc">Perrotin 代理的雕塑家 Alma Allen 直接代表美國出征。Allen 以青銅、木材、石頭創作有機流動的雕塑形態，融合東西方工藝傳統，探索自然意識的邊界。Perrotin 近年積極布局雙年展國家館，此次押注 Allen 是畫廊策略的重要里程碑。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=United+States+Pavilion+Giardini+Venice+Biennale" target="_blank">📍 Google Maps</a>
-        </div>
-      </div>
-
-      <!-- PACE 1 -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:14px;font-weight:900;">PACE</div>
-          <div>
-            <div class="gallery-name">Pace Gallery</div>
-            <div class="gallery-tier">Mega Gallery · 紐約/倫敦/香港…</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Yto Barrada <span class="gallery-badge badge-national">🇫🇷 法國館</span></div>
-          <div class="gallery-show">Comme Saturne</div>
-          <div class="gallery-venue-tag">📍 Giardini — 法國館</div>
-          <div class="gallery-desc">Pace 代理的摩洛哥裔法國藝術家 Yto Barrada 代表法國。她的多媒材實踐橫跨攝影、電影、裝置，長期關注後殖民身份、家族記憶與歷史邊緣。「如土星吞噬孩子」的展覽以革命悖論為框架，是本屆最具理論深度的國家館之一。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=French+Pavilion+Giardini+Venice+Biennale" target="_blank">📍 Google Maps</a>
-        </div>
-      </div>
-
-      <!-- PACE 2 -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:14px;font-weight:900;">PACE</div>
-          <div>
-            <div class="gallery-name">Pace Gallery</div>
-            <div class="gallery-tier">Mega Gallery · 紐約/倫敦/香港…</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Lee Ufan <span class="gallery-badge badge-parallel">回顧展</span></div>
-          <div class="gallery-show">平行回顧展</div>
-          <div class="gallery-venue-tag">📍 SMAC – San Marco Art Centre, Piazza San Marco</div>
-          <div class="gallery-desc">韓裔日本藝術哲學家，物派（Mono-ha）代表人物，以「物」與「場」的極簡對話著稱。Pace 在聖馬可廣場旁最具歷史分量的藝術空間為他策劃個展，以「關係」美學回應威尼斯的時間層積。本屆同時也是 Pace 對亞洲藝術市場佈局的重要宣示。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Piazza+San+Marco+Venice" target="_blank">📍 Google Maps</a>
-        </div>
-      </div>
-
-      <!-- WHITE CUBE -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--bg2);color:var(--black);border:1px solid var(--border);font-size:9px;line-height:1.3;">WHITE<br>CUBE</div>
-          <div>
-            <div class="gallery-name">White Cube</div>
-            <div class="gallery-tier">International Gallery · 倫敦/香港/紐約…</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Michael Armitage <span class="gallery-badge badge-parallel">個展</span></div>
-          <div class="gallery-show">平行展</div>
-          <div class="gallery-venue-tag">📍 Palazzo Grassi, San Marco</div>
-          <div class="gallery-desc">肯亞裔英國畫家，以在東非樹皮布（lubugo）上繪製的政治性具象繪畫著稱，將非洲殖民史、當代衝突與神話傳說融合為震撼的視覺敘事。Palazzo Grassi 是 François Pinault 在威尼斯的旗艦展覽空間，White Cube 將 Armitage 置於此地，是對他作為當代最重要非洲裔畫家之一的強力宣示。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Palazzo+Grassi+Venice" target="_blank">📍 Google Maps</a>
-        </div>
-      </div>
-
-      <!-- GLADSTONE -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:9px;">GLAD<br>STONE</div>
-          <div>
-            <div class="gallery-name">Gladstone Gallery</div>
-            <div class="gallery-tier">International Gallery · 紐約/布魯塞爾/首爾</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Shirin Neshat <span class="gallery-badge badge-parallel">個展</span></div>
-          <div class="gallery-show">威尼斯個展</div>
-          <div class="gallery-venue-tag">📍 場地待確認（TBD）</div>
-          <div class="gallery-desc">伊朗裔美國藝術家，以黑白攝影與影像裝置探索伊斯蘭世界的女性身份、政治壓迫與流亡經驗。她是 1999 年威尼斯雙年展金獅獎得主，重返威尼斯具有特殊意義。值得注意的是，伊朗本屆宣布不參展，Neshat 的個展因此承載了額外的政治重量。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Venice+Italy" target="_blank">📍 Google Maps（待確認）</a>
-        </div>
-      </div>
-
-      <!-- DAVID ZWIRNER -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:9px;">DAVID<br>ZWIR<br>NER</div>
-          <div>
-            <div class="gallery-name">David Zwirner</div>
-            <div class="gallery-tier">Mega Gallery · 紐約/倫敦/巴黎/香港</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">Barbara Kruger <span class="gallery-badge badge-parallel">個展</span></div>
-          <div class="gallery-show">威尼斯展</div>
-          <div class="gallery-venue-tag">📍 場地待確認（TBD）</div>
-          <div class="gallery-desc">美國概念藝術家，以大膽的黑白攝影疊加紅色粗體文字著稱——「I shop therefore I am」、「Your body is a battleground」等成為後現代批判文化的標誌性圖像。在政治極化與媒體操弄加劇的當下，Kruger 的語言武器比任何時候都更加鋒利。David Zwirner 在威尼斯期間策劃此展，是畫廊在歐洲市場的重要聲量行動。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Venice+Italy" target="_blank">📍 Google Maps（待確認）</a>
-        </div>
-      </div>
-
-      <!-- AXEL VERVOORDT -->
-      <div class="gallery-card" style="border-color:var(--black);">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:8px;line-height:1.4;">AXEL<br>VER<br>VOORDT</div>
-          <div>
-            <div class="gallery-name">Axel Vervoordt</div>
-            <div class="gallery-tier">設計師 / 策展人 · 比利時</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">群展（Vervoordt 策劃）<span class="gallery-badge badge-farewell">🕯 告別展</span></div>
-          <div class="gallery-show">Palazzo Fortuny 最終章</div>
-          <div class="gallery-venue-tag">📍 Palazzo Fortuny, San Marco</div>
-          <div class="gallery-desc">Axel Vervoordt 自 2007 年起每屆雙年展都在 Palazzo Fortuny 策劃劃時代的群展——<em>Artempo</em>（2007）、<em>In-Finitum</em>（2009）、<em>Proportio</em>（2015）、<em>Intuition</em>（2017）……每次都以古今東西的對話、侘寂美學與精神性空間營造震撼藝術界。2026 年是他與這個空間的<strong style="color:var(--red);">告別之作</strong>，Wallpaper* 形容為「Spiritual as ever」。對許多人來說，這是本屆最不能錯過的展覽之一。</div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">歷屆展覽：Artempo (2007) · In-Finitum (2009) · Proportio (2015) · Intuition (2017)</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Palazzo+Fortuny+San+Marco+3780+Venice" target="_blank">📍 Google Maps</a>
-        </div>
-      </div>
-
-      <!-- LEVY GORVY DAYAN -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--black);color:#fff;font-size:8px;line-height:1.4;">LEVY<br>GORVY<br>DAYAN</div>
-          <div>
-            <div class="gallery-name">Lévy Gorvy Dayan</div>
-            <div class="gallery-tier">International Gallery · 紐約/倫敦/香港</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div class="gallery-artist">同期展覽 <span class="gallery-badge badge-parallel">聯展</span></div>
-          <div class="gallery-show">威尼斯雙年展期間展覽</div>
-          <div class="gallery-venue-tag">📍 威尼斯（場地待確認）</div>
-          <div class="gallery-desc">由 Brett Gorvy、Dominique Lévy 與 Amalia Dayan 創立的精品畫廊，專注於戰後與當代藝術大師，代理藝術家包含 Cecily Brown、Philip Guston 等。每屆雙年展期間在威尼斯安排展覽活動，以私人晚宴與特定展覽經營頂端藏家關係，是了解一級市場頂層運作生態的重要觀察點。</div>
-          <a class="gallery-gmap" href="https://maps.google.com/?q=Venice+Italy" target="_blank">📍 Google Maps（待確認）</a>
-        </div>
-      </div>
-
-      <!-- 其他補充畫廊 -->
-      <div class="gallery-card">
-        <div class="gallery-header">
-          <div class="gallery-logo" style="background:var(--bg2);color:var(--muted);border:1px solid var(--border);font-size:8px;line-height:1.4;">MORE<br>GALLE<br>RIES</div>
-          <div>
-            <div class="gallery-name">其他值得關注的畫廊活動</div>
-            <div class="gallery-tier">同期 · 分散全城</div>
-          </div>
-        </div>
-        <div class="gallery-body">
-          <div style="display:grid;gap:8px;">
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--black);">
-              <div style="font-size:12px;color:var(--black);font-weight:600;margin-bottom:2px;">Sprüth Magers</div>
-              <div style="font-size:13px;color:var(--black);">Barbara Kruger / Rosemarie Trockel 相關活動</div>
-              <div style="font-size:11px;color:var(--muted);">科隆/柏林/倫敦/洛杉磯 · 重要德國概念藝術畫廊</div>
-            </div>
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--black);">
-              <div style="font-size:12px;color:var(--black);font-weight:600;margin-bottom:2px;">Marian Goodman</div>
-              <div style="font-size:13px;color:var(--black);">多位雙年展參展藝術家代理</div>
-              <div style="font-size:11px;color:var(--muted);">紐約/巴黎/倫敦 · 代理 Nalini Malani、Steve McQueen 等</div>
-            </div>
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--black);">
-              <div style="font-size:12px;color:var(--black);font-weight:600;margin-bottom:2px;">Esther Schipper</div>
-              <div style="font-size:13px;color:var(--black);">柏林概念藝術重鎮</div>
-              <div style="font-size:11px;color:var(--muted);">代理 Tino Sehgal、Hito Steyerl 等多位雙年展常客</div>
-            </div>
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--black);">
-              <div style="font-size:12px;color:var(--black);font-weight:600;margin-bottom:2px;">Galerie Chantal Crousel</div>
-              <div style="font-size:13px;color:var(--black);">巴黎重量級畫廊</div>
-              <div style="font-size:11px;color:var(--muted);">代理 Haegue Yang、Danh Vō 等亞裔藝術家</div>
-            </div>
-            <div style="padding:10px;background:var(--bg2);border-left:3px solid var(--black);">
-              <div style="font-size:12px;color:var(--black);font-weight:600;margin-bottom:2px;">König Galerie</div>
-              <div style="font-size:13px;color:var(--black);">柏林新興力量</div>
-              <div style="font-size:11px;color:var(--muted);">代理 Kader Attia、Andrea Büttner，近年積極布局雙年展生態</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- end galleryGrid -->
+<!-- MAP -->
+<section class="section" id="map">
+  <div class="section-header">
+    <span class="section-number">06</span>
+    <h2 class="section-title">展覽地圖</h2>
+    <span class="section-title-jp">Exhibition Map</span>
   </div>
-</section>
 
-<!-- MAP SECTION -->
-<section id="mapview">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">No.07</span>
-      <span class="section-title">展館地理位置地圖</span>
-    </div>
-    <p style="font-size:14px;color:var(--text);line-height:1.9;margin-bottom:20px;">威尼斯全城展館位置一覽。點擊地圖標記查看展館詳情，並可直接連結 Google Maps 導航。顏色對應六大展區。</p>
-    <div class="map-legend-box" id="mapLegend">
-      <div class="map-leg active" onclick="filterMap('all',this)"><div class="map-leg-dot" style="background:#C9A84C"></div>全部</div>
-      <div class="map-leg" onclick="filterMap('giardini',this)"><div class="map-leg-dot" style="background:#F5A623"></div>Giardini 綠園城堡</div>
-      <div class="map-leg" onclick="filterMap('arsenale',this)"><div class="map-leg-dot" style="background:#4A90C4"></div>Arsenale 軍械庫</div>
-      <div class="map-leg" onclick="filterMap('castello',this)"><div class="map-leg-dot" style="background:#9B59B6"></div>Castello 城堡區</div>
-      <div class="map-leg" onclick="filterMap('cannaregio',this)"><div class="map-leg-dot" style="background:#2ECC71"></div>Cannaregio</div>
-      <div class="map-leg" onclick="filterMap('dorsoduro',this)"><div class="map-leg-dot" style="background:#E74C3C"></div>Dorsoduro</div>
-      <div class="map-leg" onclick="filterMap('sanmarco',this)"><div class="map-leg-dot" style="background:#95A5A6"></div>San Marco</div>
-      <div class="map-leg" onclick="filterMap('collateral',this)"><div class="map-leg-dot" style="border:2px dashed #1ABC9C;background:transparent"></div>平行展</div>
-      <div class="map-leg" onclick="filterMap('gallery',this)"><div class="map-leg-dot" style="background:#E91E8C;border-radius:2px;transform:rotate(45deg)"></div>畫廊展覽 ◆</div>
-    </div>
+  <div class="map-container">
     <div id="map"></div>
-    <p style="font-size:11px;color:var(--muted);margin-top:10px;">* 地圖標記位置為展館所在區域之近似座標，部分場地坐落於威尼斯小巷深處，建議搭配官方地圖尋訪。</p>
+  </div>
+
+  <div class="map-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#D42B2B;"></div>主要展場</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1A1A1A;"></div>國家館</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4A6FA5;"></div>畫廊展覽</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2D8A5A;"></div>平行展</div>
   </div>
 </section>
 
-<!-- PRACTICAL INFO -->
-<section id="practical">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-num">No.08</span>
-      <span class="section-title">實用參觀資訊</span>
-    </div>
-    <div class="info-grid">
-      <div class="info-card">
-        <h4>展期</h4>
-        <p>🗓 <strong>2026年5月9日</strong> — <strong>11月22日</strong></p>
-        <p style="margin-top:8px;font-size:12px;">共 197 天｜每兩年舉辦一次</p>
-      </div>
-      <div class="info-card">
-        <h4>票價</h4>
-        <div class="price-big">€30</div>
-        <div class="price-label">全票（含 Giardini + Arsenale）</div>
-        <p style="margin-top:8px;">€20 優惠票（65歲以上 / 威尼斯居民）</p>
-        <p>€16 學生票（26歲以下）</p>
-        <p style="margin-top:8px;font-size:11px;color:var(--muted);">僅限線上購票，加收 €0.50 手續費</p>
-      </div>
-      <div class="info-card">
-        <h4>開放時間</h4>
-        <p><strong>夏季</strong>（5/9–9/27）</p>
-        <p>每日 11:00 – 19:00</p>
-        <p>週五六延長至 20:00</p>
-        <p style="margin-top:8px;"><strong>秋季</strong>（9/29–11/22）</p>
-        <p>每日 10:00 – 18:00</p>
-        <p style="margin-top:8px;color:var(--red);font-size:12px;">⚠ 週一休館（部分例外日期除外）</p>
-      </div>
-      <div class="info-card">
-        <h4>交通</h4>
-        <p><strong>→ Giardini</strong></p>
-        <p>水上巴士 4.2、5.2、6 號</p>
-        <p style="margin-top:8px;"><strong>→ Arsenale</strong></p>
-        <p>水上巴士 1、4.1、4.2 號</p>
-        <p style="margin-top:8px;font-size:12px;color:var(--muted);">兩館相距步行約 10 分鐘</p>
-      </div>
-      <div class="info-card">
-        <h4>參觀建議</h4>
-        <ul style="font-size:13px;color:var(--text);">
-          <li>每個主場地建議預留 3 小時</li>
-          <li>散城展館需另外安排半天至一天</li>
-          <li>強烈建議提前線上購票</li>
-          <li>避開開幕週（5月9–11日）人潮</li>
-          <li>穿舒適步行鞋，迷失在小巷間也是體驗的一部分</li>
-        </ul>
-      </div>
-      <div class="info-card">
-        <h4>官方資源</h4>
-        <p><a href="https://www.labiennale.org" target="_blank">labiennale.org</a></p>
-        <p style="margin-top:8px;">🗺 官方 App：La Biennale di Venezia</p>
-        <p style="margin-top:8px;font-size:12px;color:var(--muted);">資料截至 2026.05.22<br>部分展館資訊可能後續更新</p>
-        <p style="margin-top:8px;font-size:11px;color:var(--muted);">⚠ 俄羅斯本屆未確認參展<br>⚠ 伊朗本屆宣布不參展</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span class="footer-brand">VENEZIA<span>.</span>2026</span>
-  <div>第 61 屆威尼斯雙年展完整導覽 &nbsp;—&nbsp; Biennale Arte 2026</div>
-  <div style="margin-top:12px;">
-    <a href="https://www.labiennale.org" target="_blank">labiennale.org</a> &nbsp;·&nbsp;
-    <a href="https://www.artsy.net" target="_blank">Artsy</a> &nbsp;·&nbsp;
-    <a href="https://news.artnet.com" target="_blank">Artnet News</a> &nbsp;·&nbsp;
-    <a href="https://www.theartnewspaper.com" target="_blank">The Art Newspaper</a> &nbsp;·&nbsp;
-    <a href="https://www.frieze.com" target="_blank">Frieze</a>
-  </div>
-  <div style="margin-top:10px;font-size:10px;color:var(--muted);">資料截至 2026.05.22 · 部分資訊可能後續更新</div>
+<!-- FOOTER -->
+<footer class="site-footer">
+  <strong>第 61 屆威尼斯雙年展</strong> — In Minor Keys / 以小調<br>
+  2026.05.09 – 11.22 ｜ Giardini della Biennale + Arsenale, Venezia<br>
+  <span style="font-size:11px;opacity:0.6;">本頁為個人整理參考用途。資料來源：La Biennale di Venezia、Artsy、Artnet、Frieze、The Art Newspaper</span>
 </footer>
 
 <script>
-// ——— DATA ———
-const pavilions = [
-  // GIARDINI
-  {country:'澳洲 Australia',title:'conference of one\'s self',artist:'Khaled Sabsabi',area:'giardini',desc:'黎巴嫩裔澳洲藝術家，以多媒材探索人類集體性與身份政治的複雜性。本次展覽曾因藝術家 2007 年作品涉及黎巴嫩真主黨領袖演講而引發爭議，後在藝術界強力聲援下恢復參展，成為本屆最受矚目的政治事件之一。'},
-  {country:'奧地利 Austria',title:'Seaworld Venice',artist:'Florentina Holzinger',area:'giardini',desc:'以激進、挑釁的身體表演著稱，作品常探索女性身體、疼痛與景觀的交界。「Seaworld Venice」以海洋樂園為隱喻，創造沉浸式的表演裝置體驗。'},
-  {country:'比利時 Belgium',title:'IT NEVER SSST',artist:'Miet Warlop',area:'giardini',desc:'視覺藝術家兼劇場導演，以充滿能量的裝置與表演探索混沌與失控的美學。'},
-  {country:'巴西 Brazil',title:'Comigo ninguém pode',artist:'',area:'giardini',desc:'標題意為「沒有人能對我怎樣」，以巴西當地植物「彩葉芋」（comigo-ninguém-pode）為起點，探索巴西民間信仰、保護與韌性。'},
-  {country:'捷克斯洛伐克 Czech & Slovak',title:'The Silence of the Mole',artist:'',area:'giardini',desc:'以鼴鼠的地下活動作為隱喻，探索在壓抑體制下的靜默抵抗與地下活動。'},
-  {country:'丹麥 Denmark',title:'Things to Come',artist:'Maja Malou Lyse',area:'giardini',desc:'探索未來的多重可能性與不確定性，以影像與裝置呈現對當代政治生態的回應。'},
-  {country:'埃及 Egypt',title:'Silence Pavilion: Between the Tangible and the Intangible',artist:'Armen Agop',area:'giardini',desc:'亞美尼亞裔埃及雕塑家，以極簡的石雕語彙探索靜默、物質與精神之間的張力，作品充滿冥想性。'},
-  {country:'芬蘭 Finland',title:'Aeolian Suite',artist:'Jenna Sutela',area:'giardini',desc:'跨媒材藝術家，探索生物、科技與宇宙智能的交叉點。「Aeolian」指風的力量，以聲音與生物裝置探索非人類的感知世界。'},
-  {country:'法國 France',title:'Comme Saturne',artist:'Yto Barrada',area:'giardini',desc:'摩洛哥裔法國藝術家，由策展人 Myriam Ben Salah 策劃。標題取自法國大革命演說家名言「革命如土星，吞噬自己的孩子」，透過色彩理論、勞動史與盧德運動，探索革命的悖論。'},
-  {country:'德國 Germany',title:'Ruin',artist:'Henrike Naumann & Sung Tieu',area:'giardini',desc:'由策展人 Kathleen Reinhardt（Georg Kolbe Museum 館長）策劃。「Ruin」探索廢墟的多重含義——建築、意識形態、道德的崩解。Naumann 以流行文化物件剖析德國極右翼；Tieu 以官僚系統文件追溯越南移工經歷。'},
-  {country:'英國 Great Britain',title:'Predicting History: Testing Translation',artist:'Lubaina Himid',area:'giardini',desc:'2017 年透納獎得主，是第二位代表英國的黑人女性藝術家。作品以大幅多聯畫探索遷移、歸屬與身份認同，並結合與 Magda Stawarska 合作的聲音裝置，呈現流離失所的心理與情感質地。'},
-  {country:'希臘 Greece',title:'Escape Room',artist:'Andreas Angelidakis',area:'giardini',desc:'建築師兼藝術家，將展覽設計為真實的「逃脫房間」，以遊戲化方式探索希臘神話與當代政治現實的困境。'},
-  {country:'匈牙利 Hungary',title:'pneuma cosmic',artist:'Endre Koronczi',area:'giardini',desc:'以裝置與影像探索宇宙呼吸（pneuma）的概念，回歸古希臘哲學對生命力的想像。'},
-  {country:'日本 Japan',title:'Grass Babies, Moon Babies',artist:'Ei Arakawa-Nash',area:'giardini',desc:'出生於福島、定居洛杉磯的日裔美國表演藝術家。持續以協作方式瓦解主體性邊界，邀請觀眾共同完成作品。「草嬰兒、月嬰兒」探索成長、養育與集體記憶的詩意空間。'},
-  {country:'韓國 Korea',title:'Liberation Space: Fortress/Nest',artist:'Goen Choi & Hyeree Ro',area:'giardini',desc:'由策展人 Binna Choi 帶領，Goen Choi 與 Hyeree Ro 將展館轉化為「解放空間」，以堡壘與巢穴的雙重象徵探索庇護、邊界與集體對話的可能性。'},
-  {country:'荷蘭 Netherlands',title:'The Fortress',artist:'Dries Verhoeven',area:'giardini',desc:'劇場與裝置藝術家，以「堡壘」隱喻歐洲對難民的封閉政策，邀請觀眾在沉浸式空間中面對難民危機的現實。'},
-  {country:'北歐館 Nordic (Fi/No/Se)',title:'How Many Angels Can Dance on the Head of a Pin?',artist:'',area:'giardini',desc:'北歐三國（芬蘭、挪威、瑞典）聯合展館。標題引用中世紀神學辯題，以此反思當代社會的無謂爭論與知識虛無主義。'},
-  {country:'波蘭 Poland',title:'Liquid Tongues',artist:'',area:'giardini',desc:'探索語言的流動性——語言作為認同、記憶與政治的載體，在翻譯與轉化中不斷失去與獲得。'},
-  {country:'卡達 Qatar',title:'Untitled (A gathering of remarkable people)',artist:'',area:'giardini',desc:'以「非凡人物的聚會」為題，探索中東地區被主流歷史忽略的重要人物與社群。'},
-  {country:'羅馬尼亞 Romania',title:'Black Seas – Scores for the Sonic Eye',artist:'',area:'giardini',desc:'以黑海作為地緣政治與文化交匯點，透過聲音裝置探索該地區複雜的歷史記憶。'},
-  {country:'塞爾維亞 Serbia',title:'Through Golgotha to Resurrection',artist:'Predrag Djaković',area:'giardini',desc:'以宗教受難敘事框架當代政治苦難，探索巴爾幹地區的戰爭創傷與救贖渴望。'},
-  {country:'西班牙 Spain',title:'Los restos',artist:'Oriol Vilanova',area:'giardini',desc:'概念藝術家，以「殘餘物」（restos）探索物件、記憶與歷史之間的剩餘關係，以收集的明信片與日常物件建構另類檔案。'},
-  {country:'瑞士 Switzerland',title:'The Unfinished Business of Living Together',artist:'',area:'giardini',desc:'「共同生活的未竟之業」——探索在差異中共存的倫理挑戰，以集體創作方式回應當代社會的撕裂。'},
-  {country:'烏克蘭 Ukraine',title:'Security Guarantees',artist:'Zhanna Kadyrova',area:'arsenale',desc:'橫跨 Arsenale 與 Giardini 兩處的大型裝置。Kadyrova 以戰爭廢墟中蒐集的建築碎片創作，將破碎的磁磚、混凝土轉化為關於保護與失守的沉重詩篇。'},
-  {country:'美國 United States',title:'Call Me the Breeze',artist:'Alma Allen',area:'giardini',desc:'雕塑家，以有機、流動的形態探索自然世界與人類意識的邊界。作品材質橫跨青銅、木材與石頭，融合東西方傳統的工藝美學。'},
-  {country:'烏拉圭 Uruguay',title:'Antifragile',artist:'Margaret Whyte',area:'giardini',desc:'以塔雷布「反脆弱」概念為起點，探索藝術如何在壓力與混亂中不僅存活，更因此強化。'},
-  // ARSENALE
-  {country:'阿爾巴尼亞 Albania',title:'A Place in the Sun',artist:'Genti Korini',area:'arsenale',desc:'繪畫與裝置藝術家，探索社會主義與後社會主義時代的烏托邦夢想與其崩解，以明亮色彩包裹沉重的歷史記憶。'},
-  {country:'阿根廷 Argentina',title:'MONITOR YIN YANG',artist:'Matías Duville',area:'arsenale',desc:'以黑白炭筆繪製宏大的末日景觀，探索自然與文明的循環消長，呈現一種荒蕪但壯麗的視覺語言。'},
-  {country:'亞美尼亞 Armenia',title:'The Studio',artist:'Zadik Zadikian',area:'arsenale',desc:'以藝術家工作室作為政治與文化記憶的容器，探索亞美尼亞離散社群的創作傳統與歷史斷裂。'},
-  {country:'智利 Chile',title:'Inter-Reality',artist:'Norton Maza',area:'arsenale',desc:'以混合現實技術探索真實與虛擬之間的滲透，審視科技如何重塑我們對身份與空間的感知。'},
-  {country:'中國 China',title:'Dream Stream',artist:'',area:'arsenale',desc:'以水流與夢境為雙重隱喻，結合中國傳統山水美學與當代數位媒材，創造沉浸式的詩意空間體驗。'},
-  {country:'盧森堡 Luxembourg',title:'La Merde',artist:'Aline Bouvy',area:'arsenale',desc:'以挑釁性的標題（法語「糞便」）批判藝術市場的虛偽，探索物質與價值的弔詭關係。'},
-  {country:'印度 India',title:'Geographies of Distance: Remembering Home',artist:'',area:'arsenale',desc:'以離散地理學框架，探索印度移民社群對家園的多重記憶——實體的、精神的與想像的距離。'},
-  {country:'愛爾蘭 Ireland',title:'Dreamshook',artist:'Isabel Nolan',area:'arsenale',desc:'以繪畫、雕塑與紡織探索宇宙論、存在的脆弱性與超自然感知，作品充滿詩意的哲學思辨。'},
-  {country:'以色列 Israel',title:'Rose of Nothingness',artist:'Belu-Simion Fainaru',area:'arsenale',desc:'以虛無之玫瑰為題，探索缺席、記憶與存在的哲學，在當前以巴衝突背景下具有特殊張力。'},
-  {country:'義大利 Italy',title:'Con te con tutto',artist:'Chiara Camoni',area:'arsenale',desc:'由策展人 Cecilia Canziani 策劃，經義大利文化部公開徵選後選出。Camoni 以植物、礦物、陶土與紡織等天然材料，探索人與非人生命之間的共同存在關係，體現對土地與生態的深厚連結。'},
-  {country:'拉脫維亞 Latvia',title:'Untamed Assembly: Backstage of Utopia',artist:'',area:'arsenale',desc:'探索烏托邦的後台——那些被官方歷史遮蔽的野性集會、非正式社群與地下文化。'},
-  {country:'黎巴嫩 Lebanon',title:'Don\'t Get Me Wrong',artist:'Nabil Nahas',area:'arsenale',desc:'旅美黎巴嫩藝術家，以充滿生命力的具象繪畫——珊瑚、海星、自然形態——探索地中海文化身份與衝突中的美麗。'},
-  {country:'馬爾他 Malta',title:'No Need To Sparkle; Experiments in Love and Revolution',artist:'',area:'arsenale',desc:'探索愛情與革命之間的關係，反思島嶼社會中的進步政治與個人情感的交織。'},
-  {country:'墨西哥 Mexico',title:'Actos invisibles para sostener el universo',artist:'',area:'arsenale',desc:'「維繫宇宙的無形行動」——以墨西哥原住民宇宙觀重新詮釋那些被西方視角忽略的儀式性維護勞動。'},
-  {country:'摩洛哥 Morocco',title:'Asa',artist:'Amina Agueznay',area:'arsenale',desc:'柏柏爾文化藝術家，以傳統編織與當代裝置探索摩洛哥女性的手工藝傳承與文化身份，「Asa」在阿馬齊格語中意指「明日」。'},
-  {country:'阿曼 Oman',title:'Zīnah (Adornment)',artist:'Haitham Al Busafi',area:'arsenale',desc:'以裝飾（adornment）為切入點，探索阿曼傳統首飾、香料貿易路線與身份展演之間的深層連結。'},
-  {country:'巴拿馬 Panama',title:'Tropical Hyperstition',artist:'',area:'arsenale',desc:'結合熱帶想像與超現實政治敘事，探索中美洲在全球資本主義與殖民遺產中的複雜位置。'},
-  {country:'秘魯 Peru',title:'Sara Flores. From Other Worlds',artist:'Sara Flores',area:'arsenale',desc:'亞馬遜雨林 Shipibo-Conibo 族原住民藝術家，以傳統 kené 圖紋繪製與宇宙觀，帶來來自「其他世界」的視角——原住民知識體系對環境的深刻理解。'},
-  {country:'菲律賓 Philippines',title:'Sea of Love / Dagat ng Pag-ibig',artist:'Jon Cuyson',area:'arsenale',desc:'以菲律賓海洋文化為底蘊，探索愛、失落、遷移與島嶼身份，在水的隱喻中交織個人與集體的情感地圖。'},
-  {country:'沙烏地阿拉伯 Saudi Arabia',title:'May your tears never dry, you who weep over stones',artist:'Dana Awartani',area:'arsenale',desc:'巴勒斯坦裔藝術家，以傳統伊斯蘭幾何圖紋為語彙，創作哀悼被戰爭摧毀的文化遺址的大型裝置。標題引自阿拉伯哀歌傳統，指向帕爾米拉、阿勒坡等城市的廢墟。'},
-  {country:'新加坡 Singapore',title:'A Pause',artist:'Amanda Heng Liang Ngim',area:'arsenale',desc:'東南亞女性主義行為藝術先驅，作品常以日常身體行動探索記憶、勞動與身份。「A Pause」邀請觀眾暫停並反思當代生活的加速邏輯。'},
-  {country:'斯洛維尼亞 Slovenia',title:'Soundtrack for an Invisible House',artist:'',area:'arsenale',desc:'以聲音作為建築材料，為一棟「看不見的房子」譜寫配樂，探索聲音、空間與記憶的感知關係。'},
-  {country:'東帝汶 Timor Leste',title:'Across Words',artist:'',area:'arsenale',desc:'以語言作為政治與文化抵抗的核心，探索東帝汶在葡萄牙殖民與印尼佔領下的多語言身份認同。'},
-  {country:'阿聯酋 United Emirates',title:'Washwasha',artist:'',area:'arsenale',desc:'「Washwasha」在阿拉伯語中指輕柔的耳語，呼應本屆「小調」主題，探索海灣地區私密的口述傳統與女性聲音。'},
-  {country:'烏茲別克 Uzbekistan',title:'The Aural Sea',artist:'',area:'arsenale',desc:'以消失的鹹海（Aral Sea）生態災難為聲音裝置的核心，探索環境崩潰、記憶與集體創傷。'},
-  // CASTELLO
-  {country:'亞塞拜然 Azerbaijan',title:'The Attention',artist:'Faig Ahmed',area:'castello',desc:'以像素化、3D 扭曲的傳統波斯地毯著稱，挑戰對「傳統」與「數位」的固有想像，探索文化遺產在數位時代的解構與重組。'},
-  {country:'剛果 Congo',title:'Simba Moto! Seize the Fire! Saisis le feu !',artist:'',area:'castello',desc:'「抓住火焰！」——以剛果獨立運動的激進精神重探當代非洲的政治能量與文化自主。'},
-  {country:'古巴 Cuba',title:'Hombres Libres / Free men',artist:'Juan Roberto Diago Durruthy',area:'castello',desc:'以非洲古巴宗教（Santería）與黑人身份認同為主題的裝置與繪畫，探索自由的代價與黑人男性在古巴社會中的處境。'},
-  {country:'賽普勒斯 Cyprus',title:'It rests to the bones',artist:'Marina Xenofontos',area:'castello',desc:'以骨骼作為記憶與身份的容器，探索賽普勒斯分治創傷與那些長眠在無法歸葬之地的失蹤者。'},
-  {country:'厄瓜多 Ecuador',title:'Tawna & Oscar',artist:'',area:'castello',desc:'以兩個名字命名，探索厄瓜多亞馬遜原住民社群中個人傳記與集體命運的交織。'},
-  {country:'愛沙尼亞 Estonia',title:'The House of Leaking Sky',artist:'Merike Estna',area:'castello',desc:'以繪畫與裝置創造一個「天空滲漏的房子」，探索感知的孔隙性、色彩的物質性與存在的不穩定感。'},
-  {country:'衣索比亞 Ethiopia',title:'Shapes of Silence',artist:'Tegene Kunbi',area:'castello',desc:'以豐富的抽象繪畫探索靜默的形狀——色彩與光線如何承載那些語言無法觸及的精神向度，呈現非洲當代抽象藝術的深度。'},
-  {country:'冰島 Iceland',title:'Pocket Universe',artist:'Ásta Fanney Sigurðardóttir',area:'castello',desc:'以口袋大小的宇宙模型探索微觀與宏觀之間的尺度遊戲，結合玻璃藝術與裝置呈現冰島的地質奇景。'},
-  {country:'哈薩克 Kazakhstan',title:'Qoñyr: The Archive of Silence',artist:'',area:'castello',desc:'「Qoñyr」意指哈薩克草原的棕褐色調，以此為起點建立一座靜默的檔案館，收藏蘇聯時代被壓制的哈薩克文化記憶。'},
-  {country:'科索沃 Kosovo',title:'Hard Teeth',artist:'Brilant Milazimi',area:'castello',desc:'以牙齒作為抵抗與生存的象徵，探索科索沃獨立後的社會重建與身份認同的艱難磨合。'},
-  {country:'立陶宛 Lithuania',title:'animism sings anarchy',artist:'Eglė Budvytytė',area:'castello',desc:'以影像與表演探索萬物有靈論（animism）與無政府主義的交集，邀請觀眾重新思考人與非人生命的政治能量。'},
-  {country:'蒙古 Mongolia',title:'Entanglements: Connectivities Across Borders',artist:'',area:'castello',desc:'以蒙古游牧傳統中「纏繞」（entanglement）的概念，探索跨越地理與文化邊界的連結網絡。'},
-  {country:'蒙特內哥羅 Montenegro',title:'Out of the Blue, I\'m Swept Away',artist:'Siniša Radulović',area:'castello',desc:'以突如其來的情緒衝擊——如海浪般的失語時刻——探索亞得里亞海文化中對命運與情感的特殊感知。'},
-  {country:'諾魯 Nauru',title:'AIM Inundated: Imagining Life After Land',artist:'',area:'castello',desc:'全球最小的島國之一，以一個正在被海平面淹沒的國家視角，創造本屆最迫切的氣候緊急宣言。探索一個國家「失去土地」後的身份存續。'},
-  {country:'紐西蘭 New Zealand',title:'Taharaki Skyside',artist:'Fiona Pardington',area:'castello',desc:'毛利裔攝影藝術家，以蒙太奇和檔案影像探索太平洋原住民的靈性宇宙觀與殖民記憶。'},
-  {country:'北馬其頓 North Macedonia',title:'Pietà in the Emergency Blankets',artist:'Velimir Žernovski',area:'castello',desc:'以緊急救難銀色毯重塑文藝復興「聖殤」圖像，將難民危機與宗教圖像學疊加，創造強烈的視覺衝擊。'},
-  {country:'聖馬利諾 San Marino',title:'Sea of Sound',artist:'Mark Francis',area:'castello',desc:'以北愛爾蘭海岸為靈感，探索聲音、視覺與地景的感知邊界，以繪畫捕捉不可見的聲波形態。'},
-  {country:'塞內加爾 Senegal',title:'« WURUS* »',artist:'Caroline Gueye',area:'castello',desc:'Wolof 語的「根源」，以此探索西非文化認同的多重根源——祖先記憶、土地與當代離散之間的複雜連結。'},
-  {country:'索馬利亞 Somalia',title:'Saddexleey',artist:'',area:'castello',desc:'索馬利語的「三角」，探索索馬利亞在非洲之角的地緣政治位置與三重文化身份（非洲、阿拉伯、伊斯蘭）的交匯。'},
-  {country:'烏干達 Uganda',title:'Kampala',artist:'',area:'castello',desc:'以首都坎帕拉作為非洲都市性與現代性的縮影，探索快速城市化下的文化衝突與創意能量。'},
-  {country:'辛巴威 Zimbabwe',title:'Second Nature | Manyonga',artist:'',area:'castello',desc:'「Manyonga」是辛巴威傳統治療儀式，以此探索與自然的第二性（second nature）——超越征服自然的另一種人類與土地關係。'},
-  // CANNAREGIO
-  {country:'喀麥隆 Cameroon',title:'NZNDA - The Path Home',artist:'',area:'cannaregio',desc:'「NZNDA」是班圖語的「路」，探索歸鄉之路的多重意涵——實體遷移、文化傳承與精神回歸。'},
-  {country:'薩爾瓦多 El Salvador',title:'Cartographies of the Displaced',artist:'José Oscar Molina',area:'cannaregio',desc:'以地圖繪製探索流離失所的多重地理——難民、移民、流亡者如何在新的土地上重繪自己的精神地圖。'},
-  {country:'赤道幾內亞 Equatorial Guinea',title:'The Forest The Undergrowth',artist:'',area:'cannaregio',desc:'以中非雨林的層次結構（森林與林下植被）隱喻赤道幾內亞的文化多樣性與生態智慧。'},
-  {country:'格瑞那達 Grenada',title:'The Poetics of Correspondence',artist:'',area:'cannaregio',desc:'以書信往來的詩意探索加勒比海島嶼文化中的遠距連結——殖民時代的信件、當代通訊與情感記憶。'},
-  {country:'瓜地馬拉 Guatemala',title:'Las Invisibles',artist:'',area:'cannaregio',desc:'「隱形人們」——以馬雅原住民女性為主體，記錄那些被主流歷史系統性抹去的聲音與勞動。'},
-  {country:'海地 Haiti',title:'Yelena\'s Garden 2025–2026',artist:'Enock Placide',area:'cannaregio',desc:'以花園作為創傷後修復的象徵空間，Yelena 的花園是在海地持續的政治動盪中孕育的希望之地，探索藝術作為生存意志的載體。'},
-  {country:'印尼 Indonesia',title:'Printing the Unprinted',artist:'',area:'cannaregio',desc:'以印刷術作為政治抵抗的歷史媒介，探索蘇哈托時代的地下出版物與當代印尼藝術中「印刷未被印刷的」聲音。'},
-  {country:'吉爾吉斯 Kyrgyz',title:'Belek',artist:'Alexey Morosov',area:'cannaregio',desc:'「Belek」是吉爾吉斯語的「禮物」，以游牧文化中的贈禮傳統探索人際連結、款待精神與中亞傳統工藝的當代轉譯。'},
-  {country:'摩爾多瓦 Moldova',title:'On the Thousand and Second Night',artist:'Pavel Brăila',area:'cannaregio',desc:'以《一千零一夜》框架延伸為「第一千零二夜」，探索東歐後蘇聯空間中那些從未被講述的故事，審視官方敘事之外的集體記憶。'},
-  {country:'塞席爾 Seychelles',title:'Seychelles - Existence on an island',artist:'Egbert Marday',area:'cannaregio',desc:'以塞席爾群島的島嶼生存哲學探索脆弱性、美麗與環境責任，呈現印度洋島嶼文化的獨特生態宇宙觀。'},
-  // DORSODURO
-  {country:'巴哈馬 Bahamas',title:'In Another Man\'s Yard',artist:'',area:'dorsoduro',desc:'以非裔加勒比海諺語「在別人的院子裡」探索殖民遺留下的土地所有權、歸屬感與文化自主的政治地理學。'},
-  {country:'喬治亞 Georgia',title:'Modern Argonauts – Georgian Crossroads',artist:'',area:'dorsoduro',desc:'以阿爾戈英雄神話（黃金毛皮源自喬治亞古科爾基斯王國）重探高加索地區在歷史十字路口的地緣文化身份。'},
-  {country:'巴基斯坦 Pakistan',title:'Punj•ab – A Sublime Terrain',artist:'Faiza Butt',area:'dorsoduro',desc:'旅英巴基斯坦藝術家，以細密畫傳統與當代媒材重繪旁遮普地景，探索印巴分治的歷史創傷、女性身體與土地之間的隱喻連結。'},
-  {country:'獅子山 Sierra Leone',title:'Worlds of Today',artist:'',area:'dorsoduro',desc:'以西非獅子山的當代視野探索「今日的世界」，呈現一個被全球媒體過度簡化的國家的複雜內部聲音。'},
-  {country:'敘利亞 Syrian',title:'The Tower Tomb of Palmyra',artist:'Sara Shamma',area:'dorsoduro',desc:'以 IS 摧毀的帕爾米拉古城塔式陵墓為主題，以大幅油畫哀悼被戰爭吞噬的文明遺產。Shamma 的作品以對人物的深刻描繪著稱，在此轉向對「缺席」的哀悼。'},
-  // SAN MARCO
-  {country:'波士尼亞 Bosnia And Herzegovina',title:'Domus Diasporica',artist:'Mladen Bundalo',area:'sanmarco',desc:'「離散之家」——以建築語彙探索波士尼亞離散社群的歸屬與流離，記錄那些在海外重建「家」的物質與精神實踐。'},
-  {country:'葡萄牙 Portugal',title:'RedSkyFalls',artist:'Alexandre Estrela',area:'sanmarco',desc:'影像裝置藝術家，以電影、聲音與空間的多媒材語言探索「紅天落下」的視覺與情感衝擊——介於預警與啟示之間的知覺臨界點。'},
-  {country:'越南 Viet Nam',title:'Viet Nam: Art in the Global Flow',artist:'',area:'sanmarco',desc:'從越戰後的藝術孤立到融入全球當代藝術市場，審視越南藝術在全球流動中的位置、挑戰與機遇。'},
-];
-
-const collaterals = [
-  {rank:'T1',org:'Hong Kong Museum of Art & HKADC',title:'Fermata: Hong Kong in Venice',artist:'Kingsley Ng, Angel Hui',venue:'Castello 2126, Campo della Tana',desc:'Ng 以沉浸式裝置轉化空間為冥想體驗；Hui 以工筆畫融合日常物件，探索香港與威尼斯兩座水都之間的詩意共鳴。由香港藝術館及香港藝術發展局主辦，是香港在雙年展最重要的官方呈現。'},
-  {rank:'T1',org:'Fondazione Bvlgari',title:'Fondazione Bvlgari presents at Biblioteca Nazionale Marciana',artist:'Lara Favaretto, Monia Ben Hamouda',venue:'Biblioteca Nazionale Marciana',desc:'寶格麗基金會在威尼斯最古老的圖書館呈現兩位藝術家的對話——探索時間、物質性與珠寶傳統之外的「裝飾」概念。T1 精品基金會級別的旗艦平行展。'},
-  {rank:'T2',org:'Institut français / 法國文化院',title:'Aghrab Idrāk: Thresholds of Perception',artist:'Fatima Abbas, Shima Aeinehdar, Latifa Al Ali...',venue:'Palazzo Cavanis, Dorsoduro 920',desc:'「感知的門檻」——聚焦中東與北非藝術家的多人展，探索在政治壓迫下如何透過感知的細微調校尋找抵抗空間。'},
-  {rank:'T2',org:'多國藝術家聯盟',title:'"_____" * * Gaza - No Words - See the Exhibit',artist:'Faisal Saleh, Jehan Alfarra, Jan Chalmers...',venue:'Palazzo Mora, Cannaregio 3659',desc:'本屆最政治性的平行展之一。以空白標題拒絕對加薩衝突進行語言化，邀請觀眾直接面對影像與聲音證言，是藝術介入當代政治的重要案例。'},
-  {rank:'other',org:'ZEITGEIST19',title:'As Above, So Below',artist:'Antoine Bertin, Andrea Crespi, Marshmallow Laser Feast...',venue:'Fabbrica H3, Giudecca',desc:'以煉金術格言「如其在上，如其在下」探索宏觀宇宙與微觀世界的鏡像關係，以沉浸式科技裝置創造跨感官體驗。'},
-  {rank:'other',org:'Elise Lammer',title:'Catalonia in Venice: Claudia Pagès Rabal',artist:'Claudia Pagès Rabal',venue:'Docks Cantieri Cucchini, Castello 40/A',desc:'加泰隆尼亞藝術家以身體表演探索語言壓制與自治運動，以政治身份的表演性回應加泰獨立議題。'},
-  {rank:'other',org:'Mount Stuart Trust',title:'Scotland + Venice: Bugarin + Castle',artist:'Bugarin + Castle',venue:'Olivolo, Castello 59/C',desc:'蘇格蘭藝術家雙人組探索工業遺址與身份認同，以蘇格蘭海岸景觀與去工業化記憶創作大型裝置。'},
-  {rank:'other',org:'Marcello Dantas',title:'Hybrids. Leandro Erlich al Negozio Olivetti',artist:'Leandro Erlich',venue:'Negozio Olivetti, Piazza San Marco 101',desc:'阿根廷藝術家 Leandro Erlich 以約二十件雕塑（含多件新作）在奧利維蒂精品店中創造視錯覺裝置。Erlich 以「建築幻覺」聞名，使觀眾對空間與重力的直覺產生質疑。'},
-  {rank:'other',org:'Chiara Carrera, Marta Barina',title:'If All Time Is Eternally Present',artist:'Kandis Williams, Meriem Bennani & Orian Barki, Tai Shani',venue:'San Marco 4866, Campo Manin',desc:'以 T.S. 艾略特詩句「若所有時間永遠在當下」為題，探索時間性、黑人女性主義與當代媒體的交織關係。'},
-  {rank:'T1',org:'Jean-Michel Wilmotte',title:'Kan Yasuda - Isole del Silenzio',artist:'Kan Yasuda',venue:'Fondamenta de l\'Abazia, Cannaregio',desc:'日本雕塑大師安田侃的「寂靜島嶼」系列，以白色大理石有機形態散布於威尼斯運河邊，創造城市中的靜謐冥想空間。'},
-  {rank:'T1',org:'Jessica Morgan / SMAC',title:'Lee Ufan',artist:'Lee Ufan',venue:'SMAC – San Marco Art Centre, Piazza San Marco',desc:'韓裔日本藝術哲學家，物派（Mono-ha）代表人物。以「物」與「空間」的極簡對話探索存在的餘白，聖馬可廣場的歷史空間成為其「關係」美學的完美容器。'},
-  {rank:'other',org:'Maria Veits, Yevgeniy Fiks',title:'Nabatele',artist:'Anna Kamyshan',venue:'Arsenale Nord',desc:'以烏克蘭藝術家的視角回應戰爭現實，探索在炮火下持續創作的意義與藝術作為生存記錄的必要性。'},
-  {rank:'T1',org:'Kiran Nadar Museum of Art / Roobina Karode',title:'Nalini Malani - Of Woman Born',artist:'Nalini Malani',venue:'Magazzini del Sale n.5, Dorsoduro 262',desc:'印度最重要的女性主義多媒體藝術家。九頻道沉浸式影像裝置，以古希臘奧瑞斯忒斯（Orestes）傳說探索地緣政治邊界與女性在全球衝突中所承受的暴力。67 個動畫循環不斷重組，如萬花筒般永不重複。'},
-  {rank:'other',org:'Lorenzo Giusti, Lara Facco',title:'Radio GAMeC – Pedagogy of Hope',artist:'',venue:'Radio Vanessa, Castello 1923',desc:'以廣播電台形式舉辦的展覽，探索「希望的教育學」——藝術如何成為在絕望時代傳播希望的媒介。'},
-  {rank:'other',org:'Ruel Caasi',title:'Ronald Ventura: Luna',artist:'Ronald Ventura',venue:'Docks Cantieri Cucchini, Castello 1/A',desc:'菲律賓最具國際影響力的藝術家之一，以超細密的寫實技法融合流行文化、神話與歷史。「Luna」探索菲律賓國族敘事中月亮的象徵意涵。'},
-  {rank:'other',org:'Raphael Fonseca',title:'Screen Melancholy: Li Yi-Fan',artist:'Li Yi-Fan',venue:'Palazzo delle Prigioni, Castello 4209',desc:'台灣代表藝術家，以遊戲引擎製作的影像作品探索數位現實如何重塑道德感知與情感基礎設施，在前威尼斯監獄的空間中呈現「螢幕憂鬱」。'},
-  {rank:'T2',org:'Fondazione ERES',title:'Shifting Waters',artist:'Mike Bouchet, Giorgio Andreotta Calò, Anne Duk Hee Jordan...',venue:'Ca\' Sarasina, Castello',desc:'以威尼斯的水作為出發點，探索全球水資源危機、洪水與海平面上升，結合生態藝術與科學數據創作。'},
-  {rank:'other',org:'Seohyun Kang',title:'Song E Yoon: Songs Across Time',artist:'Song E Yoon, Frédéric Bruly Bouabré',venue:'Spazio 996/A, Castello',desc:'韓裔藝術家 Song E Yoon 與象牙海岸傳奇藝術家 Frédéric Bruly Bouabré 的跨文化對話，以歌謠探索時間的流動與文化記憶的傳承。'},
-  {rank:'T1',org:'Apinan Poshyananda',title:'The Spirits of Maritime Crossing 2026',artist:'Marina Abramović, Ruangsak Anuwatwimon...',venue:'Palazzo Rocca Contarini Corfù, Dorsoduro',desc:'由東南亞策展領袖 Apinan Poshyananda 策劃，Marina Abramović 領銜的多國藝術家展覽，以海洋穿越的精靈信仰探索亞太地區的宇宙觀與遷移神話。'},
-  {rank:'T2',org:'Björn Geldhof, Oleksandra Pogrebnyak',title:'Still Joy – from Ukraine into the World',artist:'Kateryna Aliinyk, Piotr Armianovski (Ukraine)...',venue:'Palazzo Contarini-Polignac, Dorsoduro 87',desc:'「仍然喜悅」——在戰爭持續的背景下，烏克蘭藝術家以作品宣示生命力的頑強。展覽探索藝術如何在最極端的處境中維持喜悅的可能性。'},
-  {rank:'other',org:'Stephen Little',title:'Su Xiaobai\'s Alchemical Universe',artist:'Su Xiaobai',venue:'Palazzo Soranzo Van Axel, Cannaregio 609',desc:'中國藝術家蘇小白以漆器工藝為基底，融合東方傳統與抽象表現主義，創造充滿煉金術神秘感的視覺宇宙。'},
-  {rank:'T1',org:'Ania Muszyńska, Magdalena Marczak-Cerońska',title:'Tadeusz Kantor. Emballage, Cricotage and Ma',artist:'Tadeusz Kantor, Maria Jarema',venue:'Procuratie Vecchie, Piazza San Marco 139',desc:'波蘭劇場傳奇 Tadeusz Kantor（1915–1990）的回顧展，展示其「包裹」（Emballage）概念與 Cricot 2 劇場遺產。在聖馬可廣場最重要的歷史建築中，向歐洲前衛藝術史上最重要的藝術家之一致敬。'},
-  {rank:'T1',org:'Ziba Ardalan',title:'TURANDOT: To the Daughters of the East',artist:'Lida Abdul, Afruz Amighi, Huma Bhabha, Hera Büyüktaşçıyan...',venue:'Palazzo Franchetti, San Marco 2847',desc:'由 Ziba Ardalan 策劃，以普契尼歌劇《圖蘭朵》為批判框架，重新詮釋「東方」的凝視。集結來自伊朗、阿富汗、巴基斯坦、土耳其等地的女性藝術家，以她們自身的聲音取代西方想像，是本屆最重要的女性主義展覽之一。'},
-  {rank:'other',org:'Sara Raza',title:'Vyacheslav Akhunov: Instruments of the Mind',artist:'Vyacheslav Akhunov',venue:'Palazzo Franchetti, San Marco 2847',desc:'烏茲別克觀念藝術教父，以諷刺性的後蘇聯概念藝術著稱。「心靈的工具」探索思想如何在極權體制下被規訓與解放。'},
-  {rank:'T2',org:'Feng Yan, Cindy Ng Sio Ieng',title:'Jacone\'s Polyphony Exhibition from Macao, China',artist:'Eric Fok Hoi Seng, O Chi Wai, Veronica Lei...',venue:'Arsenale, Campo della Tana, Castello 212',desc:'澳門代表的多人展，以「複調」（polyphony）探索澳門作為東西方文化交匯點的多聲部身份，呈現葡語文化圈與中華文化的創意融合。'},
-  {rank:'other',org:'Christian Viveros-Faun',title:'Iván Tovar: Le Retour',artist:'Iván Tovar',venue:'Ex Istituto Idrografico, Museo Storico Navale',desc:'多明尼加共和國傳奇藝術家 Iván Tovar 的「歸來」——以超現實主義的加勒比色彩語彙探索離散、回歸與拉丁美洲的神秘現實主義傳統。'},
-  {rank:'other',org:'Mama Anne, Rosa Mundi',title:'Fissures of Light Diaspora: dissonances in Fa minor',venue:'Palazzo Donà dalle Rose, Cannaregio 5038',artist:'Yasna Kohlbrenner alias KoKo\'Ya, Artists in dialog',desc:'以「Fa 小調的不和諧」呼應策展主題「小調」，探索離散社群內部的聲音裂縫——那些在主流框架外的不諧和聲。'},
-  {rank:'other',org:'Steffan Jones-Hughes',title:'Cymru yn Fenis / Wales in Venice: Sownd',artist:'Manon Awst, Dylan Huw',venue:'Istituto Santa Maria della Pietà, Castello',desc:'威爾斯以「聲音」（sownd）為題，探索威爾斯語的音樂性與語言作為文化抵抗工具，在威尼斯少有人知的音樂歷史空間中演出。'},
-  {rank:'other',org:'José Ruíz, Mónica Parada',title:'Baile, Botella y Baraja',artist:'',venue:'REM Project, Castello 1735',desc:'「舞蹈、瓶子與撲克牌」——以西班牙弗拉明哥文化的三大要素探索拉丁美洲的身體政治與感官抵抗。'},
-  {rank:'other',org:'Giusy Caroppo',title:'Infinito Cabinet. Maria Cristina Crespo',artist:'Maria Cristina Crespo',venue:'Riva San Biasio, Castello 2145',desc:'以「無限內閣」的概念探索女性藝術家的系統性缺席，創造一個專門收藏「被忽略的傑作」的虛構博物館。'},
-];
-
-// ——— RENDER PAVILIONS ———
-function renderPavilions(data) {
-  const grid = document.getElementById('pavilionGrid');
-  grid.innerHTML = data.map((p, i) => `
-    <div class="pavilion-wrapper" data-area="${p.area}" data-search="${(p.country + p.title + p.artist).toLowerCase()}">
-      <div class="pavilion-row" onclick="toggleDetail(${i})" id="row-${i}">
-        <div class="pavilion-country">${p.country}</div>
-        <div><div class="pavilion-title">"${p.title}"</div></div>
-        <div class="pavilion-artist">${p.artist || '—'}</div>
-      </div>
-      <div class="pavilion-detail" id="detail-${i}">
-        <div style="margin-bottom:8px;font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">${p.area.toUpperCase()}</div>
-        ${p.desc}
-      </div>
-    </div>
-  `).join('');
-}
-
-function toggleDetail(i) {
-  const detail = document.getElementById('detail-'+i);
-  const row = document.getElementById('row-'+i);
-  const isOpen = detail.classList.contains('open');
-  document.querySelectorAll('.pavilion-detail.open').forEach(d => d.classList.remove('open'));
-  document.querySelectorAll('.pavilion-row.expanded').forEach(r => r.classList.remove('expanded'));
-  if (!isOpen) {
-    detail.classList.add('open');
-    row.classList.add('expanded');
-  }
-}
-
-let currentArea = 'all';
-let currentSearch = '';
-
-function filterPavilions(val) {
-  currentSearch = val.toLowerCase();
-  applyFilter();
-}
-
-function filterByArea(area, btn) {
-  currentArea = area;
-  document.querySelectorAll('#pavilions .tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  applyFilter();
-}
-
-function applyFilter() {
-  document.querySelectorAll('.pavilion-wrapper').forEach(w => {
-    const matchArea = currentArea === 'all' || w.dataset.area === currentArea;
-    const matchSearch = !currentSearch || w.dataset.search.includes(currentSearch);
-    w.style.display = (matchArea && matchSearch) ? '' : 'none';
+  // ─── LEAFLET MAP ───
+  const map = L.map('map', {
+    center: [45.4350, 12.3380],
+    zoom: 14,
+    scrollWheelZoom: false
   });
-}
 
-// ——— RENDER COLLATERALS ———
-function renderCollaterals() {
-  const grid = document.getElementById('collateralGrid');
-  grid.innerHTML = collaterals.map((c, i) => `
-    <div class="collateral-card" onclick="toggleCollateral(${i})" id="ccard-${i}">
-      <div class="rank-badge rank-${c.rank === 'T1' ? 't1' : c.rank === 'T2' ? 't2' : 'other'}">
-        ${c.rank === 'T1' ? 'T1' : c.rank === 'T2' ? 'T2' : (i+1)}
-      </div>
-      <div class="collateral-org">${c.org}</div>
-      <div class="collateral-title">${c.title}</div>
-      <div class="collateral-artist">${c.artist}</div>
-      <div class="collateral-venue">📍 ${c.venue}</div>
-      <div class="collateral-desc">${c.desc}</div>
-    </div>
-  `).join('');
-}
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap, © CartoDB',
+    maxZoom: 19,
+    subdomains: 'abcd'
+  }).addTo(map);
 
-function toggleCollateral(i) {
-  document.getElementById('ccard-'+i).classList.toggle('open');
-}
-
-// ——— VENUE TABS ———
-function switchVenueTab(venue, btn) {
-  document.querySelectorAll('#venues .tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('#venues .tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('venue-'+venue).classList.add('active');
-  btn.classList.add('active');
-}
-
-// ——— NAV ACTIVE ———
-function updateNav() {
-  const sections = ['overview','curator','venues','pavilions','collateral','galleries','mapview','practical'];
-  const scrollY = window.scrollY + 80;
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el && scrollY >= el.offsetTop && scrollY < el.offsetTop + el.offsetHeight) {
-      document.querySelectorAll('nav a').forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === '#'+id);
-      });
-    }
-  });
-}
-window.addEventListener('scroll', updateNav);
-
-// Nav smooth scroll
-document.querySelectorAll('nav a').forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
-  });
-});
-
-// ——— INIT ———
-renderPavilions(pavilions);
-renderCollaterals();
-
-// ——— MAP ———
-const areaColors = {
-  giardini: '#F5A623',
-  arsenale: '#4A90C4',
-  castello: '#9B59B6',
-  cannaregio: '#2ECC71',
-  dorsoduro: '#E74C3C',
-  sanmarco: '#95A5A6',
-  collateral: '#1ABC9C',
-  gallery: '#E91E8C'
-};
-
-const areaLabels = {
-  giardini: 'Giardini',
-  arsenale: 'Arsenale',
-  castello: 'Castello',
-  cannaregio: 'Cannaregio',
-  dorsoduro: 'Dorsoduro',
-  sanmarco: 'San Marco',
-  collateral: '平行展',
-  gallery: '畫廊展覽'
-};
-
-// All map markers: {lat, lng, area, country, title, artist, gmap}
-const mapMarkers = [
-  // ── GIARDINI (main cluster) ──
-  {lat:45.43250,lng:12.35870,area:'giardini',country:'🏛 中央展館 Central Pavilion',title:'策展人主題展 "In Minor Keys"',artist:'Koyo Kouoh 策劃',gmap:'https://maps.google.com/?q=45.43250,12.35870'},
-  {lat:45.43280,lng:12.35980,area:'giardini',country:'🇬🇧 英國 Great Britain',title:'Predicting History: Testing Translation',artist:'Lubaina Himid',gmap:'https://maps.google.com/?q=Giardini+della+Biennale+Venice+British+Pavilion'},
-  {lat:45.43240,lng:12.36010,area:'giardini',country:'🇺🇸 美國 United States',title:'Call Me the Breeze',artist:'Alma Allen',gmap:'https://maps.google.com/?q=United+States+Pavilion+Venice+Biennale'},
-  {lat:45.43300,lng:12.35940,area:'giardini',country:'🇩🇪 德國 Germany',title:'Ruin',artist:'Henrike Naumann & Sung Tieu',gmap:'https://maps.google.com/?q=German+Pavilion+Venice+Biennale+Giardini'},
-  {lat:45.43190,lng:12.35960,area:'giardini',country:'🇫🇷 法國 France',title:'Comme Saturne',artist:'Yto Barrada',gmap:'https://maps.google.com/?q=French+Pavilion+Venice+Biennale+Giardini'},
-  {lat:45.43220,lng:12.36040,area:'giardini',country:'🇯🇵 日本 Japan',title:'Grass Babies, Moon Babies',artist:'Ei Arakawa-Nash',gmap:'https://maps.google.com/?q=Japan+Pavilion+Venice+Biennale+Giardini'},
-  {lat:45.43260,lng:12.35850,area:'giardini',country:'🇦🇺 澳洲 Australia',title:"conference of one's self",artist:'Khaled Sabsabi',gmap:'https://maps.google.com/?q=Australia+Pavilion+Venice+Biennale'},
-  {lat:45.43310,lng:12.36050,area:'giardini',country:'🇰🇷 韓國 Korea',title:'Liberation Space: Fortress/Nest',artist:'Goen Choi & Hyeree Ro',gmap:'https://maps.google.com/?q=Korea+Pavilion+Venice+Biennale+Giardini'},
-  {lat:45.43170,lng:12.35900,area:'giardini',country:'🇮🇹 義大利 Italy (Giardini)',title:'Tese',artist:'',gmap:'https://maps.google.com/?q=45.4320,12.3590'},
-  {lat:45.43200,lng:12.36080,area:'giardini',country:'🇦🇹 奧地利 Austria',title:'Seaworld Venice',artist:'Florentina Holzinger',gmap:'https://maps.google.com/?q=Austria+Pavilion+Venice+Biennale'},
-  {lat:45.43150,lng:12.36000,area:'giardini',country:'🇧🇪 比利時 Belgium',title:'IT NEVER SSST',artist:'Miet Warlop',gmap:'https://maps.google.com/?q=Belgium+Pavilion+Venice+Biennale'},
-  {lat:45.43330,lng:12.35880,area:'giardini',country:'🇳🇱 荷蘭 Netherlands',title:'The Fortress',artist:'Dries Verhoeven',gmap:'https://maps.google.com/?q=Netherlands+Pavilion+Venice+Biennale'},
-  {lat:45.43350,lng:12.36020,area:'giardini',country:'🇬🇷 希臘 Greece',title:'Escape Room',artist:'Andreas Angelidakis',gmap:'https://maps.google.com/?q=Greece+Pavilion+Venice+Biennale'},
-  {lat:45.43140,lng:12.35820,area:'giardini',country:'🇧🇷 巴西 Brazil',title:'Comigo ninguém pode',artist:'',gmap:'https://maps.google.com/?q=Brazil+Pavilion+Venice+Biennale'},
-  {lat:45.43290,lng:12.35800,area:'giardini',country:'🇪🇸 西班牙 Spain',title:'Los restos',artist:'Oriol Vilanova',gmap:'https://maps.google.com/?q=Spain+Pavilion+Venice+Biennale'},
-  {lat:45.43160,lng:12.36100,area:'giardini',country:'🇨🇭 瑞士 Switzerland',title:'The Unfinished Business of Living Together',artist:'',gmap:'https://maps.google.com/?q=Switzerland+Pavilion+Venice+Biennale'},
-  {lat:45.43380,lng:12.35960,area:'giardini',country:'🇩🇰 丹麥 Denmark',title:'Things to Come',artist:'Maja Malou Lyse',gmap:'https://maps.google.com/?q=Denmark+Pavilion+Venice+Biennale'},
-  {lat:45.43120,lng:12.36050,area:'giardini',country:'🇫🇮 芬蘭 Finland',title:'Aeolian Suite',artist:'Jenna Sutela',gmap:'https://maps.google.com/?q=Finland+Pavilion+Venice+Biennale'},
-  {lat:45.43360,lng:12.35820,area:'giardini',country:'🇵🇱 波蘭 Poland',title:'Liquid Tongues',artist:'',gmap:'https://maps.google.com/?q=Poland+Pavilion+Venice+Biennale'},
-  {lat:45.43110,lng:12.35880,area:'giardini',country:'🇭🇺 匈牙利 Hungary',title:'pneuma cosmic',artist:'Endre Koronczi',gmap:'https://maps.google.com/?q=Hungary+Pavilion+Venice+Biennale'},
-  {lat:45.43400,lng:12.36060,area:'giardini',country:'🇪🇬 埃及 Egypt',title:'Silence Pavilion',artist:'Armen Agop',gmap:'https://maps.google.com/?q=Egypt+Pavilion+Venice+Biennale'},
-  {lat:45.43090,lng:12.35960,area:'giardini',country:'🇷🇴 羅馬尼亞 Romania',title:'Black Seas – Scores for the Sonic Eye',artist:'',gmap:'https://maps.google.com/?q=Romania+Pavilion+Venice+Biennale'},
-  {lat:45.43070,lng:12.35840,area:'giardini',country:'🇺🇾 烏拉圭 Uruguay',title:'Antifragile',artist:'Margaret Whyte',gmap:'https://maps.google.com/?q=Uruguay+Pavilion+Venice+Biennale'},
-  {lat:45.43420,lng:12.35900,area:'giardini',country:'🇶🇦 卡達 Qatar',title:'Untitled (A gathering of remarkable people)',artist:'',gmap:'https://maps.google.com/?q=Qatar+Pavilion+Venice+Biennale'},
-  {lat:45.43050,lng:12.36020,area:'giardini',country:'🇷🇸 塞爾維亞 Serbia',title:'Through Golgotha to Resurrection',artist:'Predrag Djaković',gmap:'https://maps.google.com/?q=Serbia+Pavilion+Venice+Biennale'},
-  {lat:45.43440,lng:12.35980,area:'giardini',country:'🇸🇪🇫🇮🇳🇴 北歐館 Nordic',title:'How Many Angels...',artist:'',gmap:'https://maps.google.com/?q=Nordic+Pavilion+Venice+Biennale'},
-
-  // ── ARSENALE ──
-  {lat:45.42940,lng:12.35320,area:'arsenale',country:'🎪 軍械庫主展場 Corderie',title:'主題展 "In Minor Keys" 主場',artist:'策展團隊',gmap:'https://maps.google.com/?q=Arsenale+Venice+Biennale+Corderie'},
-  {lat:45.42900,lng:12.35280,area:'arsenale',country:'🇮🇹 義大利 Italy',title:'Con te con tutto',artist:'Chiara Camoni',gmap:'https://maps.google.com/?q=Italian+Pavilion+Arsenale+Venice+Biennale'},
-  {lat:45.42960,lng:12.35380,area:'arsenale',country:'🇺🇦 烏克蘭 Ukraine',title:'Security Guarantees',artist:'Zhanna Kadyrova',gmap:'https://maps.google.com/?q=Ukraine+Pavilion+Venice+Biennale+Arsenale'},
-  {lat:45.42870,lng:12.35240,area:'arsenale',country:'🇸🇦 沙烏地阿拉伯 Saudi Arabia',title:"May your tears never dry...",artist:'Dana Awartani',gmap:'https://maps.google.com/?q=Saudi+Arabia+Pavilion+Venice+Biennale'},
-  {lat:45.42920,lng:12.35430,area:'arsenale',country:'🇸🇬 新加坡 Singapore',title:'A Pause',artist:'Amanda Heng Liang Ngim',gmap:'https://maps.google.com/?q=Singapore+Pavilion+Venice+Biennale'},
-  {lat:45.42850,lng:12.35360,area:'arsenale',country:'🇵🇭 菲律賓 Philippines',title:'Sea of Love / Dagat ng Pag-ibig',artist:'Jon Cuyson',gmap:'https://maps.google.com/?q=Philippines+Pavilion+Venice+Biennale'},
-  {lat:45.42980,lng:12.35180,area:'arsenale',country:'🇮🇪 愛爾蘭 Ireland',title:'Dreamshook',artist:'Isabel Nolan',gmap:'https://maps.google.com/?q=Ireland+Pavilion+Venice+Biennale'},
-  {lat:45.42830,lng:12.35290,area:'arsenale',country:'🇮🇱 以色列 Israel',title:'Rose of Nothingness',artist:'Belu-Simion Fainaru',gmap:'https://maps.google.com/?q=Israel+Pavilion+Venice+Biennale'},
-  {lat:45.43010,lng:12.35420,area:'arsenale',country:'🇮🇳 印度 India',title:'Geographies of Distance',artist:'',gmap:'https://maps.google.com/?q=India+Pavilion+Venice+Biennale'},
-  {lat:45.42810,lng:12.35180,area:'arsenale',country:'🇨🇳 中國 China',title:'Dream Stream',artist:'',gmap:'https://maps.google.com/?q=China+Pavilion+Venice+Biennale'},
-  {lat:45.43030,lng:12.35280,area:'arsenale',country:'🇦🇷 阿根廷 Argentina',title:'MONITOR YIN YANG',artist:'Matías Duville',gmap:'https://maps.google.com/?q=Argentina+Pavilion+Venice+Biennale'},
-  {lat:45.42790,lng:12.35380,area:'arsenale',country:'🇲🇽 墨西哥 Mexico',title:'Actos invisibles para sostener el universo',artist:'',gmap:'https://maps.google.com/?q=Mexico+Pavilion+Venice+Biennale'},
-  {lat:45.42770,lng:12.35260,area:'arsenale',country:'🇵🇪 秘魯 Peru',title:'Sara Flores. From Other Worlds',artist:'Sara Flores',gmap:'https://maps.google.com/?q=Peru+Pavilion+Venice+Biennale'},
-  {lat:45.42750,lng:12.35160,area:'arsenale',country:'🇺🇿 烏茲別克 Uzbekistan',title:'The Aural Sea',artist:'',gmap:'https://maps.google.com/?q=Uzbekistan+Pavilion+Venice+Biennale'},
-  {lat:45.43050,lng:12.35180,area:'arsenale',country:'🇱🇻 拉脫維亞 Latvia',title:'Untamed Assembly',artist:'',gmap:'https://maps.google.com/?q=Latvia+Pavilion+Venice+Biennale'},
-  {lat:45.42730,lng:12.35350,area:'arsenale',country:'🇲🇦 摩洛哥 Morocco',title:'Asa',artist:'Amina Agueznay',gmap:'https://maps.google.com/?q=Morocco+Pavilion+Venice+Biennale'},
-  {lat:45.42710,lng:12.35220,area:'arsenale',country:'🇦🇱 阿爾巴尼亞 Albania',title:'A Place in the Sun',artist:'Genti Korini',gmap:'https://maps.google.com/?q=Albania+Pavilion+Venice+Biennale'},
-  {lat:45.42690,lng:12.35440,area:'arsenale',country:'🇸🇮 斯洛維尼亞 Slovenia',title:'Soundtrack for an Invisible House',artist:'',gmap:'https://maps.google.com/?q=Slovenia+Pavilion+Venice+Biennale'},
-  {lat:45.43070,lng:12.35340,area:'arsenale',country:'🇦🇲 亞美尼亞 Armenia',title:'The Studio',artist:'Zadik Zadikian',gmap:'https://maps.google.com/?q=Fondamenta+Case+Nuove+2738+Castello+Venice'},
-  {lat:45.42670,lng:12.35300,area:'arsenale',country:'🇱🇧 黎巴嫩 Lebanon',title:"Don't Get Me Wrong",artist:'Nabil Nahas',gmap:'https://maps.google.com/?q=Lebanon+Pavilion+Venice+Biennale'},
-  {lat:45.42650,lng:12.35170,area:'arsenale',country:'🇨🇱 智利 Chile',title:'Inter-Reality',artist:'Norton Maza',gmap:'https://maps.google.com/?q=Chile+Pavilion+Venice+Biennale'},
-  {lat:45.42860,lng:12.35470,area:'arsenale',country:'🇲🇹 馬爾他 Malta',title:'No Need To Sparkle',artist:'',gmap:'https://maps.google.com/?q=Malta+Pavilion+Venice+Biennale'},
-  {lat:45.42840,lng:12.35130,area:'arsenale',country:'🇴🇲 阿曼 Oman',title:'Zīnah (Adornment)',artist:'Haitham Al Busafi',gmap:'https://maps.google.com/?q=Oman+Pavilion+Venice+Biennale'},
-  {lat:45.42820,lng:12.35490,area:'arsenale',country:'🇹🇱 東帝汶 Timor Leste',title:'Across Words',artist:'',gmap:'https://maps.google.com/?q=Timor+Leste+Pavilion+Venice+Biennale'},
-  {lat:45.42800,lng:12.35560,area:'arsenale',country:'🇦🇪 阿聯酋 UAE',title:'Washwasha',artist:'',gmap:'https://maps.google.com/?q=UAE+Pavilion+Venice+Biennale'},
-
-  // ── CASTELLO ──
-  {lat:45.42940,lng:12.35140,area:'castello',country:'🇦🇿 亞塞拜然 Azerbaijan',title:'The Attention',artist:'Faig Ahmed',gmap:'https://maps.google.com/?q=Campo+della+Tana+Castello+2124+Venice'},
-  {lat:45.43390,lng:12.35080,area:'castello',country:'🇪🇹 衣索比亞 Ethiopia',title:'Shapes of Silence',artist:'Tegene Kunbi',gmap:'https://maps.google.com/?q=Palazzo+Bollani+Castello+3647+Venice'},
-  {lat:45.43450,lng:12.34800,area:'castello',country:'🇱🇹 立陶宛 Lithuania',title:'animism sings anarchy',artist:'Eglė Budvytytė',gmap:'https://maps.google.com/?q=Calle+San+Lorenzo+Castello+Venice'},
-  {lat:45.42970,lng:12.35200,area:'castello',country:'🇰🇿 哈薩克 Kazakhstan',title:"Qoñyr: The Archive of Silence",artist:'',gmap:'https://maps.google.com/?q=Museo+Storico+Navale+Castello+2148+Venice'},
-  {lat:45.43460,lng:12.34930,area:'castello',country:'🇽🇰 科索沃 Kosovo',title:'Hard Teeth',artist:'Brilant Milazimi',gmap:'https://maps.google.com/?q=Chiesa+Santa+Maria+del+Pianto+Venice'},
-  {lat:45.43510,lng:12.34760,area:'castello',country:'🇨🇬 剛果 Congo',title:'Simba Moto!',artist:'',gmap:'https://maps.google.com/?q=Scuola+Grande+di+San+Marco+Venice'},
-  {lat:45.43340,lng:12.35220,area:'castello',country:'🇨🇺 古巴 Cuba',title:'Hombres Libres / Free men',artist:'Juan Roberto Diago Durruthy',gmap:'https://maps.google.com/?q=Via+Giuseppe+Garibaldi+Venice'},
-  {lat:45.43420,lng:12.35000,area:'castello',country:'🇨🇾 賽普勒斯 Cyprus',title:'It rests to the bones',artist:'Marina Xenofontos',gmap:'https://maps.google.com/?q=Castello+3865+Venice'},
-  {lat:45.43270,lng:12.35150,area:'castello',country:'🇪🇨 厄瓜多 Ecuador',title:'Tawna & Oscar',artist:'',gmap:'https://maps.google.com/?q=Castello+Gallery+Castello+1636+Venice'},
-  {lat:45.43480,lng:12.34680,area:'castello',country:'🇪🇪 愛沙尼亞 Estonia',title:'The House of Leaking Sky',artist:'Merike Estna',gmap:'https://maps.google.com/?q=Calle+S+Domenico+1285+Venice'},
-  {lat:45.43560,lng:12.34850,area:'castello',country:'🇮🇸 冰島 Iceland',title:'Pocket Universe',artist:'Ásta Fanney Sigurðardóttir',gmap:'https://maps.google.com/?q=Docks+Cantieri+Cucchini+Castello+40A+Venice'},
-  {lat:45.43530,lng:12.34650,area:'castello',country:'🇲🇳 蒙古 Mongolia',title:'Entanglements',artist:'',gmap:'https://maps.google.com/?q=Squero+Castello+Venice'},
-  {lat:45.43380,lng:12.35100,area:'castello',country:'🇲🇪 蒙特內哥羅 Montenegro',title:"Out of the Blue, I'm Swept Away",artist:'Siniša Radulović',gmap:'https://maps.google.com/?q=Campo+San+Lorenzo+Castello+Venice'},
-  {lat:45.43300,lng:12.35300,area:'castello',country:'🇳🇷 諾魯 Nauru',title:'AIM Inundated: Imagining Life After Land',artist:'',gmap:'https://maps.google.com/?q=Castello+3683+Venice'},
-  {lat:45.43580,lng:12.34720,area:'castello',country:'🇳🇿 紐西蘭 New Zealand',title:'Taharaki Skyside',artist:'Fiona Pardington',gmap:'https://maps.google.com/?q=Istituto+Provinciale+Infanzia+Santa+Maria+Venice'},
-  {lat:45.43260,lng:12.34900,area:'castello',country:'🇲🇰 北馬其頓 North Macedonia',title:'Pietà in the Emergency Blankets',artist:'Velimir Žernovski',gmap:'https://maps.google.com/?q=Cappella+IPAB+Buon+Pastore+Castello+77+Venice'},
-  {lat:45.43200,lng:12.35060,area:'castello',country:'🇸🇲 聖馬利諾 San Marino',title:'Sea of Sound',artist:'Mark Francis',gmap:'https://maps.google.com/?q=Fondamenta+de+la+Tana+Castello+Venice'},
-  {lat:45.42860,lng:12.34840,area:'castello',country:'🇸🇳 塞內加爾 Senegal',title:'« WURUS* »',artist:'Caroline Gueye',gmap:'https://maps.google.com/?q=Palazzo+Navagero+Riva+degli+Schiavoni+Venice'},
-  {lat:45.43150,lng:12.35000,area:'castello',country:'🇸🇴 索馬利亞 Somalia',title:'Saddexleey',artist:'',gmap:'https://maps.google.com/?q=Palazzo+Caboto+Via+Garibaldi+Castello+1645+Venice'},
-  {lat:45.42870,lng:12.34900,area:'castello',country:'🇺🇬 烏干達 Uganda',title:'Kampala',artist:'',gmap:'https://maps.google.com/?q=Palazzo+Navagero+Riva+degli+Schiavoni+Venice'},
-  {lat:45.43240,lng:12.34800,area:'castello',country:'🇿🇼 辛巴威 Zimbabwe',title:'Second Nature | Manyonga',artist:'',gmap:'https://maps.google.com/?q=Santa+Maria+della+Pieta+Castello+3701+Venice'},
-
-  // ── CANNAREGIO ──
-  {lat:45.44530,lng:12.32820,area:'cannaregio',country:'🇨🇲 喀麥隆 Cameroon',title:'NZNDA - The Path Home',artist:'',gmap:'https://maps.google.com/?q=Gervasuti+Foundation+Cannaregio+Venice'},
-  {lat:45.44380,lng:12.33180,area:'cannaregio',country:'🇸🇻 薩爾瓦多 El Salvador',title:'Cartographies of the Displaced',artist:'José Oscar Molina',gmap:'https://maps.google.com/?q=Palazzo+Mora+Cannaregio+3659+Venice'},
-  {lat:45.44500,lng:12.33500,area:'cannaregio',country:'🇬🇶 赤道幾內亞 Equatorial Guinea',title:'The Forest The Undergrowth',artist:'',gmap:'https://maps.google.com/?q=Palazzo+Dona+dalle+Rose+Cannaregio+5038+Venice'},
-  {lat:45.44450,lng:12.33700,area:'cannaregio',country:'🇬🇩 格瑞那達 Grenada',title:'The Poetics of Correspondence',artist:'',gmap:'https://maps.google.com/?q=Spazio+Berlendis+Cannaregio+6301+Venice'},
-  {lat:45.44420,lng:12.33650,area:'cannaregio',country:'🇬🇹 瓜地馬拉 Guatemala',title:'Las Invisibles',artist:'',gmap:'https://maps.google.com/?q=Spazio+Berlendis+Cannaregio+6301+Venice'},
-  {lat:45.44260,lng:12.33100,area:'cannaregio',country:'🇭🇹 海地 Haiti',title:"Yelena's Garden 2025–2026",artist:'Enock Placide',gmap:'https://maps.google.com/?q=Palazzo+Albrizzi+Capello+Cannaregio+4118+Venice'},
-  {lat:45.44600,lng:12.32650,area:'cannaregio',country:'🇮🇩 印尼 Indonesia',title:'Printing the Unprinted',artist:'',gmap:'https://maps.google.com/?q=Scuola+Internazionale+di+Grafica+Cannaregio+Venice'},
-  {lat:45.44680,lng:12.31900,area:'cannaregio',country:'🇰🇬 吉爾吉斯 Kyrgyz',title:'Belek',artist:'Alexey Morosov',gmap:'https://maps.google.com/?q=Ex+Chiesa+Santa+Caterina+Convitto+Foscari+Venice'},
-  {lat:45.44350,lng:12.32700,area:'cannaregio',country:'🇲🇩 摩爾多瓦 Moldova',title:'On the Thousand and Second Night',artist:'Pavel Brăila',gmap:'https://maps.google.com/?q=Chiesa+Santi+Geremia+Venice'},
-  {lat:45.44560,lng:12.33380,area:'cannaregio',country:'🇸🇨 塞席爾 Seychelles',title:'Existence on an island',artist:'Egbert Marday',gmap:'https://maps.google.com/?q=European+Cultural+Centre+Strada+Nova+Cannaregio+Venice'},
-
-  // ── DORSODURO ──
-  {lat:45.43070,lng:12.32700,area:'dorsoduro',country:'🇧🇸 巴哈馬 Bahamas',title:"In Another Man's Yard",artist:'',gmap:'https://maps.google.com/?q=San+Trovaso+Art+Space+Dorsoduro+947+Venice'},
-  {lat:45.43020,lng:12.32680,area:'dorsoduro',country:'🇬🇪 喬治亞 Georgia',title:'Modern Argonauts – Georgian Crossroads',artist:'',gmap:'https://maps.google.com/?q=Palazzo+Querini+Calle+Lunga+San+Barnaba+Venice'},
-  {lat:45.43000,lng:12.32600,area:'dorsoduro',country:'🇵🇰 巴基斯坦 Pakistan',title:'Punj•ab – A Sublime Terrain',artist:'Faiza Butt',gmap:'https://maps.google.com/?q=Ex+Farmacia+Solveni+Fondamenta+Priuli+Dorsoduro+Venice'},
-  {lat:45.42980,lng:12.32550,area:'dorsoduro',country:'🇸🇱 獅子山 Sierra Leone',title:'Worlds of Today',artist:'',gmap:'https://maps.google.com/?q=Liceo+Artistico+Michelangelo+Guggenheim+Venice'},
-  {lat:45.43270,lng:12.32070,area:'dorsoduro',country:'🇸🇾 敘利亞 Syrian',title:'The Tower Tomb of Palmyra',artist:'Sara Shamma',gmap:'https://maps.google.com/?q=Universita+IUAV+Venezia+Cotonificio+Dorsoduro+Venice'},
-
-  // ── SAN MARCO ──
-  {lat:45.43380,lng:12.33750,area:'sanmarco',country:'🇧🇦 波士尼亞 Bosnia & Herzegovina',title:'Domus Diasporica',artist:'Mladen Bundalo',gmap:'https://maps.google.com/?q=Palazzo+Malipiero+San+Marco+3198+Venice'},
-  {lat:45.43420,lng:12.33620,area:'sanmarco',country:'🇵🇹 葡萄牙 Portugal',title:'RedSkyFalls',artist:'Alexandre Estrela',gmap:'https://maps.google.com/?q=Fondaco+Marcello+Calle+del+traghetto+Venice'},
-  {lat:45.43350,lng:12.33820,area:'sanmarco',country:'🇻🇳 越南 Viet Nam',title:'Viet Nam: Art in the Global Flow',artist:'',gmap:"https://maps.google.com/?q=Ca'+Faccanon+Calle+delle+Acque+San+Marco+Venice"},
-
-  // ── COLLATERAL EVENTS (selected) ──
-  {lat:45.42940,lng:12.35140,area:'collateral',country:'🇭🇰 香港 Hong Kong',title:'Fermata: Hong Kong in Venice',artist:'Kingsley Ng, Angel Hui',gmap:'https://maps.google.com/?q=Campo+della+Tana+Castello+2126+Venice'},
-  {lat:45.43400,lng:12.33780,area:'collateral',country:'🇰🇷 Lee Ufan',title:'Lee Ufan Exhibition',artist:'Lee Ufan',gmap:'https://maps.google.com/?q=SMAC+San+Marco+Art+Centre+Piazza+San+Marco+Venice'},
-  {lat:45.43410,lng:12.33800,area:'collateral',country:'🎭 Leandro Erlich',title:'Hybrids. Leandro Erlich al Negozio Olivetti',artist:'Leandro Erlich',gmap:'https://maps.google.com/?q=Negozio+Olivetti+Piazza+San+Marco+101+Venice'},
-  {lat:45.42850,lng:12.32530,area:'collateral',country:'🇮🇳 Nalini Malani',title:'Of Woman Born',artist:'Nalini Malani',gmap:'https://maps.google.com/?q=Magazzini+del+Sale+Dorsoduro+262+Venice'},
-  {lat:45.44380,lng:12.33180,area:'collateral',country:'✊ Gaza Exhibition',title:'"___" * * Gaza - No Words',artist:'Faisal Saleh et al.',gmap:'https://maps.google.com/?q=Palazzo+Mora+Cannaregio+3659+Venice'},
-  {lat:45.43370,lng:12.33570,area:'collateral',country:'🏛 TURANDOT',title:'TURANDOT: To the Daughters of the East',artist:'Lida Abdul, Afruz Amighi...',gmap:'https://maps.google.com/?q=Palazzo+Franchetti+San+Marco+2847+Venice'},
-  {lat:45.44230,lng:12.33060,area:'collateral',country:'🇯🇵 Kan Yasuda',title:'Isole del Silenzio',artist:'Kan Yasuda',gmap:'https://maps.google.com/?q=Fondamenta+Abazia+Cannaregio+Venice'},
-  {lat:45.43500,lng:12.33810,area:'collateral',country:'🇵🇱 Tadeusz Kantor',title:'Emballage, Cricotage and Ma',artist:'Tadeusz Kantor',gmap:'https://maps.google.com/?q=Procuratie+Vecchie+Piazza+San+Marco+139+Venice'},
-  {lat:45.43130,lng:12.33450,area:'collateral',country:'🌊 Shifting Waters',title:'Shifting Waters',artist:'Mike Bouchet, Andreotta Calò...',gmap:"https://maps.google.com/?q=Ca'+Sarasina+Castello+Venice"},
-  {lat:45.42950,lng:12.35060,area:'collateral',country:'🇹🇼 台灣 Taiwan – Li Yi-Fan',title:'Screen Melancholy',artist:'Li Yi-Fan',gmap:'https://maps.google.com/?q=Palazzo+delle+Prigioni+Castello+4209+Venice'},
-
-  // ── GALLERY EXHIBITIONS ──
-  {lat:45.44120,lng:12.33020,area:'gallery',country:'🖼 Gagosian',title:'Jenny Saville — 大型個展',artist:'Jenny Saville',gmap:'https://maps.google.com/?q=Ca+Pesaro+Santa+Croce+2076+Venice'},
-  {lat:45.43080,lng:12.33730,area:'gallery',country:'🖼 Hauser & Wirth',title:'Lorna Simpson — 平行個展',artist:'Lorna Simpson',gmap:'https://maps.google.com/?q=Punta+della+Dogana+Venice'},
-  {lat:45.43460,lng:12.33080,area:'gallery',country:'🖼 White Cube',title:'Michael Armitage — 平行展',artist:'Michael Armitage',gmap:'https://maps.google.com/?q=Palazzo+Grassi+Venice'},
-  {lat:45.43370,lng:12.33290,area:'gallery',country:'🖼 Axel Vervoordt',title:'Palazzo Fortuny 告別展 ★',artist:'群展（Vervoordt 策劃）',gmap:'https://maps.google.com/?q=Palazzo+Fortuny+San+Marco+3780+Venice'},
-  {lat:45.43410,lng:12.33800,area:'gallery',country:'🖼 Pace Gallery',title:'Lee Ufan — 平行回顧展',artist:'Lee Ufan',gmap:'https://maps.google.com/?q=Piazza+San+Marco+Venice'},
-  {lat:45.43250,lng:12.35870,area:'gallery',country:'🖼 Hauser & Wirth',title:'Zoe Leonard — 主題展參展',artist:'Zoe Leonard',gmap:'https://maps.google.com/?q=Central+Pavilion+Giardini+Venice+Biennale'},
-  {lat:45.43240,lng:12.36010,area:'gallery',country:'🖼 Perrotin',title:'Alma Allen — 美國館',artist:'Alma Allen',gmap:'https://maps.google.com/?q=United+States+Pavilion+Giardini+Venice+Biennale'},
-  {lat:45.43190,lng:12.35960,area:'gallery',country:'🖼 Pace Gallery',title:'Yto Barrada — 法國館',artist:'Yto Barrada',gmap:'https://maps.google.com/?q=French+Pavilion+Giardini+Venice+Biennale'},
-];
-
-// Build map
-const map = L.map('map', {
-  center: [45.4330, 12.3420],
-  zoom: 14,
-  zoomControl: true,
-});
-
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; <a href="https://carto.com/">CARTO</a> | &copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
-  subdomains: 'abcd',
-  maxZoom: 19
-}).addTo(map);
-
-function makeIcon(area) {
-  const color = areaColors[area] || '#aaa';
-  if (area === 'gallery') {
+  // Custom marker icons
+  function makeIcon(color) {
     return L.divIcon({
+      html: `<div style="
+        width:14px;height:14px;
+        background:${color};
+        border:2px solid #fff;
+        border-radius:50%;
+        box-shadow:0 2px 6px rgba(0,0,0,0.3);
+      "></div>`,
       className: '',
-      html: `<div style="width:14px;height:14px;background:${color};border:2px solid rgba(255,255,255,0.7);box-shadow:0 2px 8px rgba(233,30,140,0.6);transform:rotate(45deg);" title=""></div>`,
       iconSize: [14, 14],
-      iconAnchor: [7, 7],
-      popupAnchor: [0, -10]
+      iconAnchor: [7, 7]
     });
   }
-  return L.divIcon({
-    className: '',
-    html: `<div style="width:14px;height:14px;border-radius:50%;background:${color};border:2px solid rgba(255,255,255,0.6);box-shadow:0 2px 6px rgba(0,0,0,0.5);${area==='collateral'?'border-style:dashed;background:transparent;':''}" title=""></div>`,
-    iconSize: [14, 14],
-    iconAnchor: [7, 7],
-    popupAnchor: [0, -10]
-  });
-}
 
-let allMarkerLayers = [];
+  const redIcon   = makeIcon('#D42B2B');
+  const blackIcon = makeIcon('#1A1A1A');
+  const blueIcon  = makeIcon('#4A6FA5');
+  const greenIcon = makeIcon('#2D8A5A');
 
-mapMarkers.forEach(m => {
-  const marker = L.marker([m.lat, m.lng], {icon: makeIcon(m.area)});
-  const gmapUrl = m.gmap;
-  marker.bindPopup(`
-    <div class="popup-area" style="color:${areaColors[m.area]}">${areaLabels[m.area]}</div>
-    <div class="popup-country">${m.country}</div>
-    <div class="popup-title">"${m.title}"</div>
-    ${m.artist ? `<div class="popup-artist">🎨 ${m.artist}</div>` : ''}
-    <a class="popup-gmap" href="${gmapUrl}" target="_blank">📍 在 Google Maps 開啟</a>
-  `, {maxWidth: 280});
-  marker.addTo(map);
-  allMarkerLayers.push({marker, area: m.area});
-});
+  // Main venues
+  L.marker([45.4289, 12.3563], {icon: redIcon})
+    .addTo(map)
+    .bindPopup('<b>Giardini della Biennale</b><br>主展場 + 國家館<br><a href="https://maps.google.com/?q=45.4289,12.3563" target="_blank">Google Maps →</a>');
 
-let activeArea = 'all';
-function filterMap(area, btn) {
-  activeArea = area;
-  document.querySelectorAll('.map-leg').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  allMarkerLayers.forEach(({marker, area: a}) => {
-    if (area === 'all' || a === area) {
-      marker.addTo(map);
-    } else {
-      map.removeLayer(marker);
-    }
-  });
-  // Zoom to area
-  const areaZooms = {
-    giardini: {center:[45.4320,12.3600],zoom:16},
-    arsenale: {center:[45.4293,12.3530],zoom:16},
-    castello: {center:[45.4340,12.3490],zoom:15},
-    cannaregio: {center:[45.4450,12.3310],zoom:15},
-    dorsoduro: {center:[45.4303,12.3260],zoom:16},
-    sanmarco: {center:[45.4340,12.3375],zoom:16},
-    collateral: {center:[45.4330,12.3420],zoom:14},
-    gallery:    {center:[45.4360,12.3350],zoom:15},
-    all: {center:[45.4330,12.3420],zoom:14},
-  };
-  const z = areaZooms[area] || areaZooms.all;
-  map.flyTo(z.center, z.zoom, {duration:0.8});
-}
+  L.marker([45.4294, 12.3523], {icon: redIcon})
+    .addTo(map)
+    .bindPopup('<b>Arsenale</b><br>主展場 "In Minor Keys"<br><a href="https://maps.google.com/?q=45.4294,12.3523" target="_blank">Google Maps →</a>');
 
-// Fix map tile loading on section reveal
-document.querySelector('nav a[href="#mapview"]').addEventListener('click', () => {
-  setTimeout(() => map.invalidateSize(), 300);
-});
+  // National pavilions (Giardini area)
+  L.marker([45.4285, 12.3558], {icon: blackIcon})
+    .addTo(map)
+    .bindPopup('<b>🇬🇧 British Pavilion</b><br>Lubaina Himid<br>"Predicting History: Testing Translation"');
+
+  L.marker([45.4288, 12.3545], {icon: blackIcon})
+    .addTo(map)
+    .bindPopup('<b>🇮🇹 Italian Pavilion</b><br>Chiara Camoni<br>"Con te con tutto"');
+
+  L.marker([45.4292, 12.3570], {icon: blackIcon})
+    .addTo(map)
+    .bindPopup('<b>🇺🇸 US Pavilion</b><br>Jeffrey Gibson<br>"The space in which to place me"');
+
+  L.marker([45.4280, 12.3555], {icon: blackIcon})
+    .addTo(map)
+    .bindPopup('<b>🇩🇪 German Pavilion</b><br>Yael Bartana');
+
+  L.marker([45.4295, 12.3548], {icon: blackIcon})
+    .addTo(map)
+    .bindPopup('<b>🇫🇷 French Pavilion</b><br>Julien Creuzet');
+
+  L.marker([45.4283, 12.3535], {icon: blackIcon})
+    .addTo(map)
+    .bindPopup('<b>🇯🇵 Japan Pavilion</b><br>Ei Arakawa-Nash<br>"Grass Babies, Moon Babies"');
+
+  L.marker([45.4298, 12.3540], {icon: blackIcon})
+    .addTo(map)
+    .bindPopup('<b>🇦🇺 Australia Pavilion</b><br>Khaled Sabsabi');
+
+  // Gallery exhibitions
+  L.marker([45.4408, 12.3275], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>Gagosian</b><br>Jenny Saville — "Continuum"<br>Ca\'Pesaro, Santa Croce<br><a href="https://maps.google.com/?q=45.4408,12.3275" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4331, 12.3378], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>Hauser & Wirth</b><br>Lorna Simpson ＋ Zoe Leonard<br>Dorsoduro<br><a href="https://maps.google.com/?q=45.4331,12.3378" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4332, 12.3360], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>Perrotin</b><br>Alma Allen<br><a href="https://maps.google.com/?q=45.4332,12.3360" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4320, 12.3340], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>Pace Gallery</b><br>Yto Barrada ＋ Lee Ufan<br><a href="https://maps.google.com/?q=45.4320,12.3340" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4370, 12.3282], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>White Cube</b><br>Michael Armitage — "Paradise Edict"<br><a href="https://maps.google.com/?q=45.4370,12.3282" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4350, 12.3380], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>Gladstone Gallery</b><br>Shirin Neshat — "Land of Dreams"<br><a href="https://maps.google.com/?q=45.4350,12.3380" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4360, 12.3320], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>David Zwirner</b><br>Barbara Kruger<br><a href="https://maps.google.com/?q=45.4360,12.3320" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4316, 12.3272], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>Axel Vervoordt</b><br>"MA — 間" 群展<br>Palazzo Fortuny, San Marco<br><a href="https://maps.google.com/?q=45.4316,12.3272" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4345, 12.3350], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>Lévy Gorvy Dayan</b><br>威尼斯特展<br><a href="https://maps.google.com/?q=45.4345,12.3350" target="_blank">Google Maps →</a>');
+
+  // Sanya Kantarovsky - Modern Art
+  L.marker([45.43301, 12.32685], {icon: blueIcon})
+    .addTo(map)
+    .bindPopup('<b>Modern Art (Stuart Shave)</b><br>★ Sanya Kantarovsky — "Basic Failure"<br>Palazzo Loredan, Campo Santo Stefano<br><a href="https://maps.google.com/?q=45.43301,12.32685" target="_blank">Google Maps →</a>');
+
+  // Collateral events
+  L.marker([45.4341, 12.3388], {icon: greenIcon})
+    .addTo(map)
+    .bindPopup('<b>Biblioteca Nazionale Marciana</b><br>Leandro Erlich — "Hybrids"<br>Arte Continua × FAI<br><a href="https://maps.google.com/?q=45.4341,12.3388" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4303, 12.3528], {icon: greenIcon})
+    .addTo(map)
+    .bindPopup('<b>Ramo della Tana, Castello 2126</b><br>香港平行展<br>Kingsley Ng ＋ Angel Hui<br><a href="https://maps.google.com/?q=45.4303,12.3528" target="_blank">Google Maps →</a>');
+
+  L.marker([45.4338, 12.3400], {icon: greenIcon})
+    .addTo(map)
+    .bindPopup('<b>威尼斯市區場館</b><br>Nalini Malani — "Of Woman Born"<br>Kiran Nadar Museum of Art<br><a href="https://maps.google.com/?q=45.4338,12.3400" target="_blank">Google Maps →</a>');
 </script>
+
 </body>
 </html>
